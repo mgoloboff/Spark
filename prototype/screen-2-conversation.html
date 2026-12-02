@@ -357,6 +357,34 @@
     30% { transform: translateY(-4px); opacity: 0.9; }
   }
 
+  /* ---------- Searching animation before carousel ---------- */
+  .gen-searching {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 14px; padding: 44px 20px 48px;
+    animation: fadeUp 0.35s ease both;
+  }
+  .gen-searching-text {
+    font-size: 13.5px; color: var(--text-muted);
+    letter-spacing: 0.2px;
+  }
+  .gen-progress {
+    width: 160px; height: 3px;
+    background: rgba(0,0,0,0.06); border-radius: 3px;
+    overflow: hidden;
+  }
+  .gen-progress-bar {
+    height: 100%; width: 0;
+    background: var(--primary); border-radius: 3px;
+    animation: genFill 2.8s ease-in-out forwards;
+  }
+  @keyframes genFill {
+    0%   { width: 0; }
+    25%  { width: 38%; }
+    55%  { width: 68%; }
+    80%  { width: 88%; }
+    100% { width: 100%; }
+  }
+
   /* ---------- Generative UI: matches carousel, opened inside the chat ---------- */
   .gen-carousel {
     /* full-bleed: cancel the thread's 20px side padding */
@@ -916,6 +944,21 @@
       '</div>';
   }
 
+  function showSearching(cb) {
+    var el = document.createElement('div');
+    el.className = 'gen-searching';
+    el.innerHTML =
+      '<div class="gen-searching-text">Searching profiles…</div>' +
+      '<div class="gen-progress"><div class="gen-progress-bar"></div></div>';
+    thread.appendChild(el);
+    pinBottom();
+    setTimeout(function() {
+      el.style.transition = 'opacity 0.3s ease';
+      el.style.opacity = '0';
+      setTimeout(function() { el.remove(); if (cb) cb(); }, 320);
+    }, 3000);
+  }
+
   function addCarousel() {
     var wrap = document.createElement('div');
     wrap.className = 'gen-carousel';
@@ -1078,7 +1121,7 @@
           'Matching for <strong>' + label.toLowerCase() + '</strong>. Here are your 3 strongest matches.',
           'Swipe to compare, tap a card to open the full profile.'
         ],
-        function() { setTimeout(addCarousel, 220); }
+        function() { setTimeout(function() { showSearching(addCarousel); }, 220); }
       );
     }, 250);
   }
