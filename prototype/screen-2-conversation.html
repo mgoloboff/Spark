@@ -51,10 +51,11 @@
     background: #e7eaeb;
     min-height: 100vh;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     padding: 32px 16px;
     -webkit-font-smoothing: antialiased;
+    overflow-y: auto;
   }
 
   /* ---------- Device frame ---------- */
@@ -195,15 +196,7 @@
 
   /* AI row = avatar + bubble */
   .ai-row { display: flex; align-items: flex-end; gap: 9px; max-width: 86%; }
-  .ai-avatar {
-    width: 30px; height: 30px; border-radius: 50%;
-    flex-shrink: 0;
-    overflow: hidden;
-    background: linear-gradient(150deg, var(--primary-light), #c8e6c9);
-    border: 1px solid rgba(255,255,255,0.8);
-    box-shadow: 0 2px 6px -3px rgba(23,51,40,0.25);
-  }
-  .ai-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .ai-avatar { display: none; }
 
   .msg-ai {
     font-size: 15.5px;
@@ -214,14 +207,13 @@
 
   .msg-u {
     align-self: flex-end;
-    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
-    color: #fff;
+    background: #c8e6c9;
+    color: #1b5e20;
     border-radius: 20px 20px 6px 20px;
     padding: 11px 15px;
     font-size: 15.5px;
     line-height: 1.45;
     max-width: 80%;
-    box-shadow: 0 6px 16px -8px rgba(20, 35, 25, 0.5);
   }
 
   /* suggestion chips under the current AI prompt */
@@ -640,7 +632,7 @@
         <div class="appbar-left">
           <div class="brand">
             <div class="brand-logo">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 -2 24 24" fill="#fff"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
             </div>
             <span class="brand-name">Spark</span>
             <span class="badge">Beta</span>
