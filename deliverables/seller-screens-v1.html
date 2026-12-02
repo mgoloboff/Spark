@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiverr AI — Seller Screens v1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --surface-0: #f1efe8; --surface-1: #f5f4f0; --surface-2: #ffffff;
+    --text-primary: #1a1a18; --text-secondary: #5f5e5a; --text-muted: #888780;
+    --text-accent: #185fa5; --text-success: #3b6d11; --text-danger: #a32d2d;
+    --fill-primary: #1a1a18; --on-primary: #ffffff;
+    --bg-neutral: #ededea; --bg-accent: #e6f1fb; --bg-success: #eaf3de; --bg-danger: #fcebeb;
+    --border: rgba(0,0,0,0.1); --border-strong: rgba(0,0,0,0.18); --border-accent: #b5d4f4;
+    --radius: 8px; --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  body { background: #f0ede6; font-family: var(--font-sans); padding: 2rem; margin: 0; }
+  h1 { font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+  .meta { font-size: 12px; color: var(--text-muted); margin-bottom: 2rem; }
+
+  .wf-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 20px; max-width: 820px; }
+
+  .phone { border: 2px solid rgba(0,0,0,0.25); border-radius: 24px; overflow: hidden; background: var(--surface-2); position: relative; height: 420px; font-family: var(--font-sans); }
+  .notch { height: 22px; background: var(--surface-1); display: flex; align-items: center; justify-content: center; }
+  .notch-pill { width: 48px; height: 6px; background: rgba(0,0,0,0.2); border-radius: 3px; }
+  .ps { padding: 8px 10px; overflow: hidden; height: calc(100% - 22px); box-sizing: border-box; }
+  .sbar { display: flex; justify-content: space-between; font-size: 9px; color: var(--text-muted); margin-bottom: 5px; }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 0.5px solid var(--border); }
+  .avatar-ph { width: 16px; height: 16px; border-radius: 50%; background: var(--bg-neutral); }
+
+  .msg-ai { background: var(--bg-neutral); border-radius: 8px 8px 8px 0; padding: 7px 9px; font-size: 10px; color: var(--text-primary); margin-bottom: 5px; line-height: 1.6; clear: both; }
+  .cf { clear: both; }
+
+  .gen-card { background: var(--surface-2); border: 0.5px solid var(--border-strong); border-radius: 10px; padding: 8px; margin-bottom: 5px; clear: both; }
+  .av { width: 26px; height: 26px; border-radius: 50%; background: var(--bg-neutral); flex-shrink: 0; }
+  .sn { font-size: 10px; font-weight: 500; color: var(--text-primary); }
+  .sr { font-size: 9px; color: var(--text-muted); }
+
+  .brow { display: flex; justify-content: space-between; font-size: 9px; padding: 2px 0; border-bottom: 0.5px solid var(--border); }
+  .bl { color: var(--text-muted); }
+  .bv { color: var(--text-primary); font-weight: 500; }
+  .qb { background: var(--surface-1); border-left: 2px solid var(--border-strong); padding: 4px 6px; font-size: 9px; color: var(--text-secondary); border-radius: 0 4px 4px 0; margin: 4px 0; line-height: 1.5; }
+
+  /* ---- Inbox list ---- */
+  .tabs { display: flex; gap: 4px; margin-bottom: 6px; }
+  .tab { font-size: 9px; padding: 3px 8px; border-radius: 20px; color: var(--text-secondary); background: var(--surface-1); border: 0.5px solid var(--border); white-space: nowrap; }
+  .tab-sel { font-size: 9px; padding: 3px 8px; border-radius: 20px; background: var(--fill-primary); color: var(--on-primary); white-space: nowrap; display: flex; align-items: center; gap: 3px; }
+  .tab-count { background: rgba(255,255,255,0.22); border-radius: 8px; padding: 0 4px; font-size: 8px; }
+
+  .inrow { display: flex; gap: 7px; padding: 7px 1px; border-bottom: 0.5px solid var(--border); align-items: flex-start; }
+  .inrow-av { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-neutral); flex-shrink: 0; }
+  .inrow-body { flex: 1; min-width: 0; }
+  .inrow-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .inrow-title { font-size: 10px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .inrow-time { font-size: 8px; color: var(--text-muted); flex-shrink: 0; }
+  .inrow-prev { font-size: 9px; color: var(--text-secondary); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .inrow-tag { display: inline-block; margin-top: 3px; font-size: 8px; padding: 1px 6px; border-radius: 10px; background: var(--bg-accent); color: var(--text-accent); font-weight: 500; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-accent); flex-shrink: 0; margin-top: 4px; }
+
+  /* ---- Detail action bar ---- */
+  .fade-top { position: absolute; top: 68px; left: 0; right: 0; height: 18px; background: linear-gradient(to bottom, #ffffff, transparent); pointer-events: none; z-index: 1; }
+  .action-bar { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; gap: 4px; }
+  .ab-btn { flex: 1; text-align: center; padding: 7px 4px; border-radius: 8px; font-size: 9px; font-weight: 500; }
+  .ab-accept { background: var(--bg-success); color: var(--text-success); flex: 1.3; }
+  .ab-ask { background: var(--bg-neutral); color: var(--text-secondary); }
+  .ab-decline { background: var(--bg-danger); color: var(--text-danger); }
+  .ck-inline { display: inline-flex; align-items: center; gap: 5px; background: var(--bg-success); color: var(--text-success); border-radius: 20px; padding: 3px 8px; font-size: 9px; font-weight: 500; margin-bottom: 6px; }
+
+  .slabel { font-size: 11px; font-weight: 500; color: var(--text-secondary); text-align: center; margin-top: 8px; }
+  .snum { font-size: 9px; color: var(--text-muted); text-align: center; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<h1>Fiverr AI — Seller Side</h1>
+<p class="meta">Wireframes · Seller inbox + incoming request · Same system as buyer flow · 2 Dec 2026</p>
+
+<div class="wf-wrap">
+
+  <!-- Seller 1: Inbox list -->
+  <div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="ps">
+        <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+        <div class="chat-header">
+          <span style="font-size:13px;font-weight:600;color:var(--text-primary)">Inbox</span>
+          <div class="avatar-ph"></div>
+        </div>
+        <div class="tabs">
+          <div class="tab-sel">New <span class="tab-count">1</span></div>
+          <div class="tab">Active</div>
+          <div class="tab">Archived</div>
+        </div>
+
+        <!-- New / unread request -->
+        <div class="inrow">
+          <div class="inrow-av"></div>
+          <div class="inrow-body">
+            <div class="inrow-top">
+              <span class="inrow-title">Brand identity · Bakery</span>
+              <span class="inrow-time">2m</span>
+            </div>
+            <div class="inrow-prev">"Opening a bakery — want it to feel real…"</div>
+            <span class="inrow-tag">New request · via Lexi</span>
+          </div>
+          <div class="dot"></div>
+        </div>
+
+        <!-- Active -->
+        <div class="inrow">
+          <div class="inrow-av"></div>
+          <div class="inrow-body">
+            <div class="inrow-top">
+              <span class="inrow-title">Logo refresh · Café</span>
+              <span class="inrow-time">4h</span>
+            </div>
+            <div class="inrow-prev">You: Sent the first drafts over 🎨</div>
+          </div>
+        </div>
+
+        <div class="inrow">
+          <div class="inrow-av"></div>
+          <div class="inrow-body">
+            <div class="inrow-top">
+              <span class="inrow-title">Menu &amp; signage</span>
+              <span class="inrow-time">1d</span>
+            </div>
+            <div class="inrow-prev">Could you share the source files?</div>
+          </div>
+        </div>
+
+        <div class="inrow" style="opacity:.55">
+          <div class="inrow-av"></div>
+          <div class="inrow-body">
+            <div class="inrow-top">
+              <span class="inrow-title">Packaging · Granola</span>
+              <span class="inrow-time">3d</span>
+            </div>
+            <div class="inrow-prev">Thanks so much, closing this one out</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slabel">Seller · Inbox</div>
+    <div class="snum">Screen 6 — incoming requests</div>
+  </div>
+
+  <!-- Seller 2: Request / message detail -->
+  <div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="fade-top"></div>
+      <div class="ps" style="padding-bottom:46px">
+        <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+        <div class="chat-header">
+          <div style="display:flex;align-items:center;gap:6px">
+            <i class="ti ti-chevron-left" style="font-size:13px;color:var(--text-secondary)"></i>
+            <div>
+              <div style="font-size:11px;font-weight:600;color:var(--text-primary)">Brand identity · Bakery</div>
+              <div style="font-size:8px;color:var(--text-muted)">New request · via Lexi</div>
+            </div>
+          </div>
+          <div class="avatar-ph"></div>
+        </div>
+
+        <div class="msg-ai">I matched you with this buyer — they're opening a bakery and want someone who'll <strong>guide a first-timer</strong>. Here's their brief:</div>
+
+        <div class="gen-card" style="border-color:var(--border-accent)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <div style="display:flex;align-items:center;gap:6px">
+              <div class="av"></div>
+              <div><div class="sn">New buyer</div><div class="sr">First project</div></div>
+            </div>
+            <div style="background:var(--bg-accent);color:var(--text-accent);font-size:8px;padding:2px 6px;border-radius:10px;font-weight:500">New</div>
+          </div>
+          <div style="border-top:0.5px solid var(--border);padding-top:5px">
+            <div class="brow"><span class="bl">Category</span><span class="bv">Brand identity</span></div>
+            <div class="brow"><span class="bl">Budget</span><span class="bv">First project</span></div>
+            <div class="brow"><span class="bl">Timeline</span><span class="bv">Within a month</span></div>
+            <div class="brow" style="border:none"><span class="bl">Tone</span><span class="bv">Warm, homey</span></div>
+          </div>
+          <div class="qb">"I'm opening a bakery and want it to feel real, not generic"</div>
+        </div>
+
+        <div class="msg-ai" style="font-size:9px;background:transparent;border:0.5px dashed var(--border-strong);color:var(--text-secondary)">Reply within 24h keeps your response rate up.</div>
+      </div>
+
+      <div class="action-bar">
+        <div class="ab-btn ab-accept">Accept</div>
+        <div class="ab-btn ab-ask">Ask something</div>
+        <div class="ab-btn ab-decline">Decline</div>
+      </div>
+    </div>
+    <div class="slabel">Seller · Request</div>
+    <div class="snum">Screen 7 — the message</div>
+  </div>
+
+</div>
+</body>
+</html>

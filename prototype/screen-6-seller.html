@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark — Seller · Inbox + Request</title>
+<style>
+  :root {
+    --bg-top: #ffffff;
+    --bg-mid: #f2f9f9;
+    --bg-bottom: #e7f4f6;
+
+    --card-fill: rgba(255, 255, 255, 0.5);
+    --card-fill-strong: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(255, 255, 255, 0.7);
+    --card-shadow: 0 4px 16px -8px rgba(23, 51, 40, 0.18);
+
+    --primary: #1a6b28;
+    --primary-deep: #003a0b;
+    --primary-light: #e8f5e9;
+
+    --text-primary: #26302b;
+    --text-secondary: #5f6b64;
+    --text-muted: #5b665f;
+
+    --radius-card: 16px;
+    --radius-lg: 20px;
+
+    --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-ui);
+    background: #e7eaeb;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 36px 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Device frame ---------- */
+  .phone {
+    width: 390px;
+    height: 844px;
+    border-radius: 54px;
+    background: #000;
+    padding: 12px;
+    box-shadow:
+      0 40px 80px -30px rgba(0, 0, 0, 0.55),
+      0 0 0 0.5px rgba(255,255,255,0.08) inset,
+      0 0 0 1px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    left: -3px; top: 120px;
+    width: 3px; height: 36px;
+    background: #1a1a1a;
+    border-radius: 2px 0 0 2px;
+    box-shadow: 0 48px 0 #1a1a1a, 0 92px 0 #1a1a1a;
+  }
+  .phone::after {
+    content: '';
+    position: absolute;
+    right: -3px; top: 160px;
+    width: 3px; height: 70px;
+    background: #1a1a1a;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 42px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 55% at 50% 0%, rgba(255,255,255,0.9) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bottom) 100%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Status bar + Dynamic Island ---------- */
+  .statusbar {
+    height: 59px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px 0 32px;
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+    position: relative;
+  }
+  .statusbar::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px; height: 36px;
+    background: #000; border-radius: 20px;
+  }
+  .statusbar .right { display: flex; align-items: center; gap: 7px; }
+  .statusbar svg { display: block; }
+
+  /* ---------- App header ---------- */
+  .appbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 18px 10px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.55);
+    position: relative;
+    z-index: 3;
+  }
+  .appbar-left { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand-logo {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px -3px rgba(20, 35, 25, 0.35);
+  }
+  .brand-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--text-primary); letter-spacing: -0.2px; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--card-fill); border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow); color: var(--text-secondary);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .avatar-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #e8ece9 url('user-avatar.webp') center/cover no-repeat;
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: var(--card-shadow);
+  }
+  .back-chevron {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-primary);
+  }
+  .appbar-title { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text-primary); line-height: 1.15; letter-spacing: -0.2px; }
+  .appbar-sub { font-size: 12px; color: var(--primary); font-weight: 500; }
+
+  /* ---------- Body scroll ---------- */
+  .body {
+    flex: 1; overflow-y: auto;
+    padding: 14px 20px 8px;
+    display: flex; flex-direction: column; gap: 14px;
+    position: relative;
+  }
+  .body::-webkit-scrollbar { display: none; }
+
+  .page-title { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -0.6px; color: var(--text-primary); padding: 2px 2px 0; }
+  .page-sub { font-size: 13.5px; color: var(--text-muted); padding: 0 2px; margin-top: -8px; }
+
+  /* Segment control */
+  .segment { display: flex; gap: 8px; margin-top: 2px; }
+  .seg {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--card-fill); border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 7px 15px;
+    font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  }
+  .seg-active {
+    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 6px 16px -8px rgba(20,35,25,0.5);
+  }
+  .seg-count { background: rgba(255,255,255,0.25); border-radius: 999px; padding: 0 7px; font-size: 12px; font-weight: 600; }
+
+  /* Request / conversation card in inbox */
+  .req-card {
+    display: flex; gap: 13px; align-items: flex-start;
+    background: var(--card-fill-strong); border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: var(--radius-card); padding: 14px 15px;
+    position: relative;
+  }
+  .req-card.is-new { border: 1px solid rgba(26,107,40,0.35); box-shadow: 0 8px 22px -12px rgba(26,107,40,0.4); }
+  .ava {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 16px; color: #fff;
+    background: linear-gradient(150deg, #4e5f52, #2b352e);
+    border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 2px 6px -3px rgba(23,51,40,0.25);
+  }
+  .ava.buyer { background: linear-gradient(150deg, #6e5640, #40301f); }
+  .req-body { flex: 1; min-width: 0; }
+  .req-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .req-title { font-size: 15.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .req-time { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+  .req-prev { font-size: 14px; color: var(--text-secondary); line-height: 1.4; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .req-tag {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 9px;
+    font-size: 12px; font-weight: 600; color: var(--primary);
+    background: var(--primary-light); border-radius: 999px; padding: 3px 10px;
+  }
+  .unread-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 6px; }
+
+  /* Bottom tab bar */
+  .tabbar {
+    flex-shrink: 0; margin: 0 16px 0; padding: 10px 8px;
+    display: flex; justify-content: space-around; align-items: center;
+    background: var(--card-fill-strong); border: 1px solid var(--card-border);
+    box-shadow: 0 8px 24px -12px rgba(23, 51, 40, 0.28);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-radius: 26px;
+  }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-muted); font-size: 11px; font-weight: 500; }
+  .tab.active { color: var(--primary); }
+  .tab-badge { position: relative; }
+  .tab-badge::after { content: ''; position: absolute; top: -2px; right: -5px; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); border: 1.5px solid #f4fbfb; }
+
+  /* ---------- Thread (request detail) ---------- */
+  .scroll-fade {
+    position: absolute; top: 0; left: 0; right: 0; height: 20px;
+    background: linear-gradient(to bottom, rgba(242,249,249,0.95), transparent);
+    pointer-events: none; z-index: 2;
+  }
+  .day-sep {
+    align-self: center; font-size: 12px; color: var(--text-muted);
+    background: rgba(255,255,255,0.55); border-radius: 999px; padding: 4px 12px;
+  }
+  .ai-row { display: flex; align-items: flex-end; gap: 9px; max-width: 92%; }
+  .ai-avatar {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+    background: linear-gradient(150deg, var(--primary-light), #c8e6c9);
+    border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 2px 6px -3px rgba(23,51,40,0.25);
+  }
+  .ai-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .msg-ai {
+    background: var(--card-fill-strong); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 20px 20px 20px 6px; padding: 12px 15px;
+    font-size: 15.5px; line-height: 1.5; color: var(--text-primary);
+  }
+  .msg-ai strong { font-weight: 600; color: var(--primary); }
+
+  /* Brief card inside thread */
+  .brief-card {
+    background: var(--card-fill-strong); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: var(--radius-card); padding: 15px; margin-left: 39px;
+  }
+  .brief-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .brief-who { display: flex; align-items: center; gap: 10px; }
+  .brief-name { font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
+  .brief-meta { font-size: 12.5px; color: var(--text-muted); }
+  .brief-badge { font-size: 11.5px; font-weight: 600; color: var(--primary); background: var(--primary-light); border-radius: 999px; padding: 3px 10px; }
+  .brow { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; border-bottom: 1px solid rgba(38,48,43,0.08); }
+  .brow:last-of-type { border-bottom: none; }
+  .bl { color: var(--text-muted); }
+  .bv { color: var(--text-primary); font-weight: 600; }
+  .bq-label { font-size: 12.5px; color: var(--text-muted); margin: 0 0 6px 39px; }
+  .buyer-quote {
+    margin-left: 39px; padding: 12px 15px; font-size: 14.5px; line-height: 1.5;
+    color: var(--text-secondary); font-style: italic;
+    background: var(--card-fill); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 16px 16px 16px 6px;
+  }
+  .hint-row { display: flex; align-items: center; gap: 7px; margin-left: 39px; font-size: 12.5px; color: var(--text-muted); }
+
+  /* Action chips */
+  .chip-group { display: flex; flex-wrap: wrap; gap: 9px; margin-left: 39px; margin-top: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--card-fill); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 11px 18px;
+    font-size: 14.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap;
+  }
+  .chip svg { color: var(--primary); flex-shrink: 0; }
+  .chip-primary {
+    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
+    border-color: transparent; color: #fff; box-shadow: 0 6px 16px -8px rgba(20,35,25,0.5);
+  }
+  .chip-primary svg { color: #fff; }
+  .chip-muted { background: transparent; border: 1px dashed rgba(38,48,43,0.28); box-shadow: none; color: var(--text-muted); }
+
+  /* ---------- Footer / input ---------- */
+  .footer { flex-shrink: 0; padding: 8px 16px 0; position: relative; z-index: 3; }
+  .action-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .act {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 13px 8px; border-radius: 16px; font-size: 14px; font-weight: 600; white-space: nowrap;
+    background: var(--card-fill); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--text-primary);
+  }
+  .act svg { color: var(--primary); flex-shrink: 0; }
+  .act-primary {
+    flex: 1.25; background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
+    border-color: transparent; color: #fff; box-shadow: 0 6px 16px -8px rgba(20,35,25,0.5);
+  }
+  .act-primary svg { color: #fff; }
+  .act-muted { flex: 0.8; background: transparent; border: 1px dashed rgba(38,48,43,0.28); box-shadow: none; color: var(--text-muted); }
+  .inputbar {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card-fill-strong); border: 1px solid var(--card-border);
+    box-shadow: 0 8px 24px -12px rgba(23, 51, 40, 0.28);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    padding: 7px 7px 7px 14px; border-radius: 26px;
+  }
+  .ib-add, .ib-mic { width: 26px; height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+  .ib-placeholder { flex: 1; font-size: 15.5px; color: var(--text-muted); }
+  .ib-voice {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    box-shadow: 0 4px 10px -3px rgba(20, 35, 25, 0.35);
+  }
+  .disclaimer { text-align: center; font-size: 11.5px; color: var(--text-muted); padding: 11px 24px 10px; line-height: 1.4; }
+
+  .home-indicator { height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .home-bar { width: 134px; height: 5px; border-radius: 3px; background: rgba(38,48,43,0.28); }
+
+  .caption { text-align: center; margin-top: 18px; color: #49524d; font-size: 13px; }
+  .col { display: flex; flex-direction: column; align-items: center; }
+</style>
+</head>
+<body>
+
+<!-- =================== SCREEN A — SELLER INBOX =================== -->
+<div class="col">
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="right">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 11.5l2.3-2.9a3 3 0 00-4.6 0l2.3 2.9zM8.5 4.5c2 0 3.9.8 5.3 2.1l1.3-1.6A10 10 0 008.5 2 10 10 0 001.9 5l1.3 1.6A7.7 7.7 0 018.5 4.5z"/></svg>
+          <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="18" height="8" rx="1.5" fill="currentColor"/><rect x="23.5" y="4" width="1.5" height="4" rx="0.75" fill="currentColor" opacity="0.4"/></svg>
+        </div>
+      </div>
+
+      <div class="appbar">
+        <div class="appbar-left">
+          <div class="brand">
+            <div class="brand-logo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.3L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.7L12 2z" fill="#fff"/></svg>
+            </div>
+            <span class="brand-name">Spark</span>
+          </div>
+        </div>
+        <div class="avatar-btn"></div>
+      </div>
+
+      <div class="body">
+        <div class="scroll-fade"></div>
+        <div class="page-title">Inbox</div>
+        <div class="page-sub">Requests Lexi matched to you</div>
+
+        <div class="segment">
+          <span class="seg seg-active">New <span class="seg-count">1</span></span>
+          <span class="seg">Active</span>
+          <span class="seg">Archived</span>
+        </div>
+
+        <!-- New request -->
+        <div class="req-card is-new">
+          <div class="ava buyer">B</div>
+          <div class="req-body">
+            <div class="req-top">
+              <span class="req-title">Brand identity · Bakery</span>
+              <span class="req-time">2m</span>
+            </div>
+            <div class="req-prev">“Opening a bakery — want it to feel real…”</div>
+            <span class="req-tag">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 3l2 5 5 .4-3.8 3.3L16.4 17 12 14 7.6 17l1.2-5.3L5 8.4 10 8l2-5z" fill="currentColor"/></svg>
+              New request · via Lexi
+            </span>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+
+        <!-- Active -->
+        <div class="req-card">
+          <div class="ava">C</div>
+          <div class="req-body">
+            <div class="req-top">
+              <span class="req-title">Logo refresh · Café</span>
+              <span class="req-time">4h</span>
+            </div>
+            <div class="req-prev">You: Sent the first drafts over 🎨</div>
+          </div>
+        </div>
+
+        <div class="req-card">
+          <div class="ava">M</div>
+          <div class="req-body">
+            <div class="req-top">
+              <span class="req-title">Menu &amp; signage</span>
+              <span class="req-time">1d</span>
+            </div>
+            <div class="req-prev">Could you share the source files?</div>
+          </div>
+        </div>
+
+        <div class="req-card" style="opacity:.6">
+          <div class="ava">G</div>
+          <div class="req-body">
+            <div class="req-top">
+              <span class="req-title">Packaging · Granola</span>
+              <span class="req-time">3d</span>
+            </div>
+            <div class="req-prev">Thanks so much — closing this one out ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <div class="tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-8 9 8M5 10v9h14v-9"/></svg>
+          Home
+        </div>
+        <div class="tab active">
+          <span class="tab-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H8l-4 3V5z"/></svg></span>
+          Inbox
+        </div>
+        <div class="tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+          Profile
+        </div>
+      </div>
+      <div class="home-indicator"><div class="home-bar"></div></div>
+    </div>
+  </div>
+  <div class="caption">Seller · Inbox — requests Lexi routed in</div>
+</div>
+
+<!-- =================== SCREEN B — REQUEST / MESSAGE =================== -->
+<div class="col">
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="right">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 11.5l2.3-2.9a3 3 0 00-4.6 0l2.3 2.9zM8.5 4.5c2 0 3.9.8 5.3 2.1l1.3-1.6A10 10 0 008.5 2 10 10 0 001.9 5l1.3 1.6A7.7 7.7 0 018.5 4.5z"/></svg>
+          <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="18" height="8" rx="1.5" fill="currentColor"/><rect x="23.5" y="4" width="1.5" height="4" rx="0.75" fill="currentColor" opacity="0.4"/></svg>
+        </div>
+      </div>
+
+      <div class="appbar">
+        <div class="appbar-left">
+          <div class="back-chevron">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </div>
+          <div>
+            <div class="appbar-title">Brand identity · Bakery</div>
+            <div class="appbar-sub">New request · via Lexi</div>
+          </div>
+        </div>
+        <div class="icon-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="scroll-fade"></div>
+        <div class="day-sep">Today · just now</div>
+
+        <div class="ai-row">
+          <div class="ai-avatar"><img src="lexi-avatar.png" alt="Lexi"></div>
+          <div class="msg-ai">I matched you with this buyer — they're opening a bakery and want someone who'll <strong>guide a first-timer</strong>. Here's their brief:</div>
+        </div>
+
+        <div class="brief-card">
+          <div class="brief-head">
+            <div class="brief-who">
+              <div class="ava buyer" style="width:40px;height:40px;font-size:15px">B</div>
+              <div>
+                <div class="brief-name">New buyer</div>
+                <div class="brief-meta">First project on Spark</div>
+              </div>
+            </div>
+            <span class="brief-badge">New</span>
+          </div>
+          <div class="brow"><span class="bl">Category</span><span class="bv">Brand identity</span></div>
+          <div class="brow"><span class="bl">Budget</span><span class="bv">First project</span></div>
+          <div class="brow"><span class="bl">Timeline</span><span class="bv">Within a month</span></div>
+          <div class="brow"><span class="bl">Tone</span><span class="bv">Warm, homey</span></div>
+        </div>
+
+        <div class="bq-label">In the buyer's words</div>
+        <div class="buyer-quote">“I'm opening a bakery and want it to feel real, not generic”</div>
+
+        <div class="hint-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Replying within 24h keeps your response rate up
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="action-row">
+          <span class="act act-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Accept
+          </span>
+          <span class="act">Ask a question</span>
+          <span class="act act-muted">Decline</span>
+        </div>
+        <div class="inputbar">
+          <div class="ib-add">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div class="ib-placeholder">Reply to the buyer…</div>
+          <div class="ib-mic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+          </div>
+          <div class="ib-voice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h2M9 7v10M14 4v16M19 9v6"/></svg>
+          </div>
+        </div>
+        <div class="disclaimer">Lexi drafted this brief from the buyer's chat. You're in control of what happens next.</div>
+      </div>
+      <div class="home-indicator"><div class="home-bar"></div></div>
+    </div>
+  </div>
+  <div class="caption">Seller · Request — the incoming message</div>
+</div>
+
+</body>
+</html>

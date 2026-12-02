@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiverr AI — Wireframes v6</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --surface-0: #f1efe8; --surface-1: #f5f4f0; --surface-2: #ffffff;
+    --text-primary: #1a1a18; --text-secondary: #5f5e5a; --text-muted: #888780;
+    --text-accent: #185fa5; --text-success: #3b6d11; --text-danger: #a32d2d;
+    --fill-primary: #1a1a18; --on-primary: #ffffff;
+    --bg-neutral: #ededea; --bg-accent: #e6f1fb; --bg-success: #eaf3de; --bg-danger: #fcebeb;
+    --border: rgba(0,0,0,0.1); --border-strong: rgba(0,0,0,0.18); --border-accent: #b5d4f4;
+    --radius: 8px; --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  body { background: #f0ede6; font-family: var(--font-sans); padding: 2rem; margin: 0; }
+  h1 { font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+  .meta { font-size: 12px; color: var(--text-muted); margin-bottom: 2rem; }
+
+  .wf-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 20px; }
+
+  .phone { border: 2px solid rgba(0,0,0,0.25); border-radius: 24px; overflow: hidden; background: var(--surface-2); position: relative; height: 420px; font-family: var(--font-sans); }
+  .notch { height: 22px; background: var(--surface-1); display: flex; align-items: center; justify-content: center; }
+  .notch-pill { width: 48px; height: 6px; background: rgba(0,0,0,0.2); border-radius: 3px; }
+  .ps { padding: 8px 10px; overflow: hidden; height: calc(100% - 22px); box-sizing: border-box; padding-bottom: 46px; }
+  .sbar { display: flex; justify-content: space-between; font-size: 9px; color: var(--text-muted); margin-bottom: 5px; }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 0.5px solid var(--border); }
+  .logo-ph { width: 44px; height: 11px; background: var(--bg-neutral); border-radius: 2px; }
+  .avatar-ph { width: 16px; height: 16px; border-radius: 50%; background: var(--bg-neutral); }
+
+  .msg-ai { background: var(--bg-neutral); border-radius: 8px 8px 8px 0; padding: 7px 9px; font-size: 10px; color: var(--text-primary); margin-bottom: 5px; line-height: 1.6; clear: both; }
+  .msg-u { background: var(--fill-primary); color: var(--on-primary); border-radius: 8px 8px 0 8px; padding: 5px 8px; font-size: 10px; margin-bottom: 5px; display: inline-block; float: right; clear: both; max-width: 75%; line-height: 1.4; }
+  .cf { clear: both; }
+
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 5px; }
+  .chip { background: var(--surface-2); border: 0.5px solid var(--border-strong); border-radius: 20px; padding: 3px 7px; font-size: 9px; color: var(--text-secondary); white-space: nowrap; }
+  .chip-sel { background: var(--fill-primary); border-color: var(--fill-primary); color: var(--on-primary); border-radius: 20px; padding: 3px 7px; font-size: 9px; white-space: nowrap; }
+
+  .gen-card { background: var(--surface-2); border: 0.5px solid var(--border-strong); border-radius: 10px; padding: 8px; margin-bottom: 5px; clear: both; }
+  .gen-card-seller { background: var(--surface-2); border: 0.5px solid var(--border); border-radius: 10px; padding: 8px; margin-bottom: 4px; clear: both; }
+
+  .seller-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .av { width: 26px; height: 26px; border-radius: 50%; background: var(--bg-neutral); flex-shrink: 0; }
+  .sn { font-size: 10px; font-weight: 500; color: var(--text-primary); }
+  .sr { font-size: 9px; color: var(--text-muted); }
+  .why { font-size: 9px; color: var(--text-accent); font-weight: 500; margin-bottom: 1px; }
+  .wt { font-size: 9px; color: var(--text-secondary); line-height: 1.4; margin-bottom: 5px; }
+  .prow { display: flex; gap: 3px; margin-bottom: 5px; }
+  .pth { background: var(--bg-neutral); border-radius: 3px; flex: 1; height: 24px; }
+
+  .btn-p { background: var(--fill-primary); color: var(--on-primary); border-radius: 6px; padding: 5px 10px; font-size: 9px; font-weight: 500; text-align: center; display: block; width: 100%; box-sizing: border-box; }
+  .btn-s { background: transparent; border: 0.5px solid var(--border-strong); border-radius: 6px; padding: 5px; font-size: 9px; font-weight: 500; color: var(--text-primary); text-align: center; }
+
+  .brow { display: flex; justify-content: space-between; font-size: 9px; padding: 2px 0; border-bottom: 0.5px solid var(--border); }
+  .bl { color: var(--text-muted); }
+  .bv { color: var(--text-primary); font-weight: 500; }
+  .qb { background: var(--surface-1); border-left: 2px solid var(--border-strong); padding: 4px 6px; font-size: 9px; color: var(--text-secondary); border-radius: 0 4px 4px 0; margin: 4px 0; line-height: 1.5; }
+
+  .ibar { position: absolute; bottom: 8px; left: 8px; right: 8px; background: var(--bg-neutral); border-radius: 20px; padding: 5px 6px 5px 10px; font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+  .ibar-add { font-size: 16px; color: var(--text-muted); flex-shrink: 0; line-height: 1; font-weight: 300; }
+  .ibar-ph { flex: 1; font-size: 10px; color: var(--text-muted); }
+  .ibar-mic { font-size: 13px; color: var(--text-muted); flex-shrink: 0; }
+  .voice-btn { width: 24px; height: 24px; background: #5B6EF5; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; }
+
+  .fade-top { position: absolute; top: 68px; left: 0; right: 0; height: 20px; background: linear-gradient(to bottom, #ffffff, transparent); pointer-events: none; z-index: 1; }
+  .ck-inline { display: inline-flex; align-items: center; gap: 5px; background: var(--bg-success); color: var(--text-success); border-radius: 20px; padding: 3px 8px; font-size: 9px; font-weight: 500; margin-bottom: 5px; }
+
+  .slabel { font-size: 11px; font-weight: 500; color: var(--text-secondary); text-align: center; margin-top: 8px; }
+  .snum { font-size: 9px; color: var(--text-muted); text-align: center; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<h1>Fiverr AI Onboarding — Wireframes</h1>
+<p class="meta">v6 · Generative UI · One continuous chat thread · Day 2 — 2 Dec 2026</p>
+
+<div class="wf-wrap">
+
+  <!-- S1: Chat landing -->
+  <div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="ps" style="display:flex;flex-direction:column;justify-content:space-between;padding-bottom:46px">
+        <div>
+          <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+          <div class="chat-header"><div class="logo-ph"></div><div class="avatar-ph"></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px;margin-bottom:12px">
+          <div style="width:34px;height:34px;border-radius:50%;background:var(--bg-neutral);display:flex;align-items:center;justify-content:center;margin-bottom:10px">
+            <i class="ti ti-sparkles" style="font-size:15px;color:var(--text-secondary)"></i>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:5px">What are you working on?</div>
+          <div style="font-size:10px;color:var(--text-secondary);line-height:1.6">Tell me about your project — I'll find the right person for the job.</div>
+        </div>
+        <div class="chips" style="justify-content:center">
+          <div class="chip">Starting a business</div>
+          <div class="chip">Need a logo</div>
+          <div class="chip">Launching a product</div>
+        </div>
+      </div>
+      <div class="ibar"><span class="ibar-add">+</span><span class="ibar-ph">Describe what you need...</span><i class="ti ti-microphone ibar-mic"></i><div class="voice-btn"><i class="ti ti-wave-square" style="font-size:10px"></i></div></div>
+    </div>
+    <div class="slabel">Entry</div>
+    <div class="snum">Screen 1 — chat landing</div>
+  </div>
+
+  <!-- S2: Conversation -->
+  <div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="ps">
+        <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+        <div class="chat-header"><div class="logo-ph"></div><div class="avatar-ph"></div></div>
+        <div class="msg-u">Opening a bakery next month</div>
+        <div class="cf"></div>
+        <div class="msg-ai">Nice. Food businesses usually start with a <strong>logo + brand identity</strong> — a visual language across signage, packaging, and social. Is that what you had in mind?</div>
+        <div class="chips">
+          <div class="chip-sel">Yes, exactly</div>
+          <div class="chip">Just a logo for now</div>
+          <div class="chip">Tell me more</div>
+        </div>
+        <div class="msg-u">Yes, exactly</div>
+        <div class="cf"></div>
+        <div class="msg-ai">What matters most to you in the person you work with?</div>
+        <div class="chips">
+          <div class="chip">Food brand experience</div>
+          <div class="chip">Will guide me through</div>
+          <div class="chip">Quick turnaround</div>
+          <div class="chip">Best value</div>
+        </div>
+      </div>
+      <div class="ibar"><span class="ibar-add">+</span><span class="ibar-ph">Type or choose above...</span><i class="ti ti-microphone ibar-mic"></i><div class="voice-btn"><i class="ti ti-wave-square" style="font-size:10px"></i></div></div>
+    </div>
+    <div class="slabel">Conversation</div>
+    <div class="snum">Screen 2</div>
+  </div>
+
+  <!-- S3: Results -->
+  <div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="fade-top"></div>
+      <div class="ps">
+        <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+        <div class="chat-header"><div class="logo-ph"></div><div class="avatar-ph"></div></div>
+        <div class="msg-u">Food brand experience</div>
+        <div class="cf"></div>
+        <div class="msg-ai" style="margin-bottom:6px">Found 3 people who fit:</div>
+        <div class="gen-card-seller">
+          <div class="seller-row">
+            <div class="av"></div>
+            <div><div class="sn">Dana Cohen</div><div class="sr">★ 4.9 · 120 reviews</div></div>
+          </div>
+          <div class="why">Why this fits you:</div>
+          <div class="wt">Worked with local food businesses, guided first-timers</div>
+          <div class="prow"><div class="pth"></div><div class="pth"></div><div class="pth"></div></div>
+          <div class="btn-p">Start with Dana</div>
+        </div>
+        <div class="gen-card-seller" style="opacity:.6">
+          <div class="seller-row">
+            <div class="av"></div>
+            <div><div class="sn">Avi Levi</div><div class="sr">★ 4.8 · 87 reviews</div></div>
+          </div>
+          <div class="wt" style="margin:0;font-size:9px">Specializes in food and restaurant branding</div>
+        </div>
+      </div>
+      <div class="ibar"><span class="ibar-add">+</span><span class="ibar-ph">Ask a question...</span><i class="ti ti-microphone ibar-mic"></i><div class="voice-btn"><i class="ti ti-wave-square" style="font-size:10px"></i></div></div>
+    </div>
+    <div class="slabel">Results</div>
+    <div class="snum">Screen 3 — generative cards in chat</div>
+  </div>
+
+  <!-- S4: Pre-send inline -->
+  <div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="fade-top"></div>
+      <div class="ps">
+        <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+        <div class="chat-header"><div class="logo-ph"></div><div class="avatar-ph"></div></div>
+        <div class="msg-u">Start with Dana</div>
+        <div class="cf"></div>
+        <div class="msg-ai" style="margin-bottom:5px">Here's what I'll send to Dana:</div>
+        <div class="gen-card">
+          <div class="brow"><span class="bl">Category</span><span class="bv">Brand identity</span></div>
+          <div class="brow"><span class="bl">Budget</span><span class="bv">First project</span></div>
+          <div class="brow"><span class="bl">Timeline</span><span class="bv">Within a month</span></div>
+          <div class="brow" style="border:none;padding-bottom:5px"><span class="bl">Tone</span><span class="bv">Warm, homey</span></div>
+          <div class="qb">"I'm opening a bakery and want it to feel real, not generic"</div>
+          <div style="display:flex;gap:5px;margin-top:5px">
+            <div class="btn-s" style="flex:1">Edit</div>
+            <div class="btn-p" style="flex:2;font-size:9px">Send to Dana</div>
+          </div>
+        </div>
+      </div>
+      <div class="ibar"><span class="ibar-add">+</span><span class="ibar-ph">Type a message...</span><i class="ti ti-microphone ibar-mic"></i><div class="voice-btn"><i class="ti ti-wave-square" style="font-size:10px"></i></div></div>
+    </div>
+    <div class="slabel">Pre-send</div>
+    <div class="snum">Screen 4 — inline in chat</div>
+  </div>
+
+  <!-- S5: Post-send + upsell -->
+  <div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="fade-top"></div>
+      <div class="ps">
+        <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+        <div class="chat-header"><div class="logo-ph"></div><div class="avatar-ph"></div></div>
+        <div class="ck-inline"><i class="ti ti-check" style="font-size:10px"></i> Sent to Dana · replies within 24h</div>
+        <div class="cf"></div>
+        <div class="msg-ai">One more thing — 90% of people opening a food business also need a <strong>social media kit</strong> at launch: covers, story templates, palette. Most designers here bundle it with branding.<br><br>Want me to find someone for that too?</div>
+        <div class="chips">
+          <div class="chip">Yes, find someone</div>
+          <div class="chip">Not right now</div>
+        </div>
+      </div>
+      <div class="ibar"><span class="ibar-add">+</span><span class="ibar-ph">Type a message...</span><i class="ti ti-microphone ibar-mic"></i><div class="voice-btn"><i class="ti ti-wave-square" style="font-size:10px"></i></div></div>
+    </div>
+    <div class="slabel">Post-send</div>
+    <div class="snum">Screen 5 — proactive next step</div>
+  </div>
+
+  <!-- Seller inbox -->
+  <div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="ps">
+        <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+        <div class="chat-header">
+          <span style="font-size:11px;font-weight:500;color:var(--text-primary)">Inbox</span>
+          <div class="avatar-ph"></div>
+        </div>
+        <div class="gen-card" style="border-color:var(--border-accent)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <div style="display:flex;align-items:center;gap:6px">
+              <div class="av"></div>
+              <div><div class="sn">New request</div><div class="sr">From a new buyer</div></div>
+            </div>
+            <div style="background:var(--bg-accent);color:var(--text-accent);font-size:8px;padding:2px 6px;border-radius:10px">New</div>
+          </div>
+          <div style="border-top:0.5px solid var(--border);padding-top:5px">
+            <div class="brow"><span class="bl">Category</span><span class="bv">Brand identity</span></div>
+            <div class="brow"><span class="bl">Budget</span><span class="bv">First project</span></div>
+            <div class="brow"><span class="bl">Timeline</span><span class="bv">Within a month</span></div>
+            <div class="brow" style="border:none"><span class="bl">Tone</span><span class="bv">Warm, homey</span></div>
+          </div>
+          <div class="qb">"I'm opening a bakery and want it to feel real, not generic"</div>
+          <div style="display:flex;gap:4px;margin-top:5px">
+            <div style="flex:1;text-align:center;padding:5px;border-radius:6px;font-size:9px;font-weight:500;background:var(--bg-success);color:var(--text-success)">Accept</div>
+            <div style="flex:1;text-align:center;padding:5px;border-radius:6px;font-size:9px;background:var(--bg-neutral);color:var(--text-secondary)">Ask something</div>
+            <div style="flex:1;text-align:center;padding:5px;border-radius:6px;font-size:9px;font-weight:500;background:var(--bg-danger);color:var(--text-danger)">Decline</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slabel">Seller inbox</div>
+    <div class="snum">Seller side</div>
+  </div>
+
+</div>
+</body>
+</html>
