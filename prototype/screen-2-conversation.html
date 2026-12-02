@@ -357,6 +357,57 @@
     30% { transform: translateY(-4px); opacity: 0.9; }
   }
 
+  /* ---------- Entry overlay (shown before conversation starts) ---------- */
+  .entry-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    padding: 120px 24px 100px;
+    background:
+      radial-gradient(120% 55% at 50% 0%, rgba(255,255,255,0.9) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bottom) 100%);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .entry-overlay.hiding {
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+  }
+  .entry-heading {
+    font-family: var(--font-display);
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .entry-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 28px;
+  }
+  .entry-chip-list { display: flex; flex-direction: column; gap: 10px; }
+  .entry-chip-btn {
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(255,255,255,0.95);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .entry-chip-btn:active { transform: scale(0.97); box-shadow: 0 1px 6px rgba(0,0,0,0.1); }
+
   /* ---------- Searching animation before carousel ---------- */
   .gen-searching {
     display: flex; flex-direction: column; align-items: center;
@@ -669,9 +720,20 @@
         <div class="avatar-btn"></div>
       </div>
 
+      <!-- Entry overlay -->
+      <div class="entry-overlay" id="entryOverlay">
+        <div class="entry-heading">What are you<br>working on?</div>
+        <div class="entry-sub">Tell me about your project — I'll find the right person for the job.</div>
+        <div class="entry-chip-list">
+          <button class="entry-chip-btn">I'm opening a new business</button>
+          <button class="entry-chip-btn">I want to improve my business</button>
+          <button class="entry-chip-btn">I don't know where to start</button>
+        </div>
+      </div>
+
       <!-- Conversation thread -->
-      <div class="scroll-fade"></div>
-      <div class="thread">
+      <div class="scroll-fade" id="scrollFade" style="display:none"></div>
+      <div class="thread" id="chatThread" style="display:none">
 
         <div class="day-sep fade-up d1">Today</div>
 
@@ -716,7 +778,7 @@
       </div>
 
       <!-- Footer input -->
-      <div class="footer">
+      <div class="footer" id="chatFooter" style="display:none">
         <div class="inputbar">
           <div class="ib-add">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -741,6 +803,27 @@
 </div>
 
 <script>
+/* ---------- Entry overlay → start conversation ---------- */
+(function() {
+  var overlay  = document.getElementById('entryOverlay');
+  var thread   = document.getElementById('chatThread');
+  var footer   = document.getElementById('chatFooter');
+  var sfade    = document.getElementById('scrollFade');
+
+  document.querySelectorAll('.entry-chip-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      overlay.classList.add('hiding');
+      setTimeout(function() {
+        overlay.style.display = 'none';
+        sfade.style.display = '';
+        thread.style.display = '';
+        footer.style.display = '';
+        thread.scrollTop = thread.scrollHeight;
+      }, 420);
+    });
+  });
+})();
+
 (function() {
   /* Read chip text passed from screen 1 */
   var params = new URLSearchParams(window.location.search);
