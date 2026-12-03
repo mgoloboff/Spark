@@ -579,6 +579,25 @@
     cursor: pointer;
   }
   .btn-edit:active, .btn-send:active { opacity: 0.82; }
+  .brief-section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mc-text-2);
+    margin: 2px 0 4px;
+  }
+  .brief-section-label:not(:first-child) { margin-top: 10px; }
+  .brief-divider {
+    height: 1px;
+    background: var(--mc-ui-border);
+    margin: 10px 0 6px;
+  }
+  .hcard-secured {
+    font-size: 11px;
+    color: var(--mc-text-2);
+    margin: 3px 0 10px;
+  }
 
   /* ---------- Inline confirmation (screen 5) ---------- */
   .ck-inline {
@@ -707,7 +726,7 @@
     row.style.animation = 'fadeUp 0.4s ease both';
     row.innerHTML =
       '<div class="ai-avatar"><img src="' + AI_AVATAR + '" alt="Spark"></div>' +
-      '<div class="msg-ai">Hey! What are you working on? Tell me about your project — I will find the right person for the job.</div>';
+      '<div class="msg-ai">What are you working on? Even a few words is fine.</div>';
     thread.appendChild(row);
 
     var grp = document.createElement('div');
@@ -745,46 +764,129 @@
       starterGrp.remove();
       addUser(text);
       playAI(
-        ['Nice - a bakery. Most food businesses start with a <strong>logo and brand identity</strong>: one look that carries across your sign, packaging, and Instagram. Is that the kind of thing you\'re after?'],
-        function() {
-          setTimeout(function() {
-            addUser('Yes exactly');
-            playAI(
-              ["Great. One thing that really shapes who I'd suggest - what matters most to you in the person you work with?"],
-              function() { createPrefChips(); pinBottom(); }
-            );
-          }, 400);
-        }
+        ['Sounds like you need a <strong>logo and brand identity</strong> for the launch — something that works on your sign, packaging, and Instagram. Sound right?'],
+        function() { createConfirmChips(); pinBottom(); }
       );
     }, 250);
   }
 
-  function createPrefChips() {
+  var collectedData = { budget: '', startingPoint: '', vibe: '' };
+
+  function createConfirmChips() {
+    var grp = document.createElement('div');
+    grp.className = 'chip-group';
+    ['Yes, exactly', 'Let me adjust'].forEach(function(label) {
+      var chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('tabindex', '0');
+      chip.textContent = label;
+      (function(l) {
+        chip.addEventListener('click', function() { confirmDeliverable(l, grp); });
+        chip.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); confirmDeliverable(l, grp); }
+        });
+      })(label);
+      grp.appendChild(chip);
+    });
+    thread.appendChild(grp);
+  }
+
+  function confirmDeliverable(label, grp) {
+    grp.style.transition = 'opacity 0.25s ease';
+    grp.style.opacity = '0';
+    setTimeout(function() {
+      grp.remove();
+      addUser(label);
+      playAI(
+        ['Do you have a rough budget in mind?'],
+        function() { createBudgetChips(); pinBottom(); }
+      );
+    }, 250);
+  }
+
+  function createBudgetChips() {
+    var grp = document.createElement('div');
+    grp.className = 'chip-group';
+    ['Under $500', 'Around $800', 'Over $1,000', 'Not sure yet'].forEach(function(label) {
+      var chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('tabindex', '0');
+      chip.textContent = label;
+      (function(l) {
+        chip.addEventListener('click', function() { chooseBudget(l, grp); });
+      })(label);
+      grp.appendChild(chip);
+    });
+    thread.appendChild(grp);
+  }
+
+  function chooseBudget(label, grp) {
+    collectedData.budget = label;
+    grp.style.transition = 'opacity 0.25s ease';
+    grp.style.opacity = '0';
+    setTimeout(function() {
+      grp.remove();
+      addUser(label);
+      playAI(
+        ['Are you starting from scratch, or do you have anything already?'],
+        function() { createStartingPointChips(); pinBottom(); }
+      );
+    }, 250);
+  }
+
+  function createStartingPointChips() {
+    var grp = document.createElement('div');
+    grp.className = 'chip-group';
+    ['Completely fresh', 'I have a name', 'I have some basics'].forEach(function(label) {
+      var chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('tabindex', '0');
+      chip.textContent = label;
+      (function(l) {
+        chip.addEventListener('click', function() { chooseStartingPoint(l, grp); });
+      })(label);
+      grp.appendChild(chip);
+    });
+    thread.appendChild(grp);
+  }
+
+  function chooseStartingPoint(label, grp) {
+    collectedData.startingPoint = label;
+    grp.style.transition = 'opacity 0.25s ease';
+    grp.style.opacity = '0';
+    setTimeout(function() {
+      grp.remove();
+      addUser(label);
+      playAI(
+        ['How do you want people to <em>feel</em> when they see your brand?'],
+        function() { createVibeChips(); pinBottom(); }
+      );
+    }, 250);
+  }
+
+  function createVibeChips() {
     var grp = document.createElement('div');
     grp.className = 'chip-group';
     chipGroup = grp;
     var hintEl = document.createElement('div');
     hintEl.className = 'chip-hint';
-    hintEl.textContent = 'Pick one, or just tell me';
+    hintEl.textContent = 'Pick one';
     grp.appendChild(hintEl);
-    var prefChips = [
-      { label: 'Experience with food brands', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 2 4-5"/></svg>' },
-      { label: "Someone who'll guide me", icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 015 5c0 2-1 3-2 4s-1.5 2-1.5 3h-3c0-1-.5-2-1.5-3S7 9 7 7a5 5 0 015-5z"/><path d="M9.5 21h5"/></svg>' },
-      { label: 'Quick turnaround', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' },
-      { label: 'Best value for my budget', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>' }
-    ];
-    prefChips.forEach(function(item) {
+    ['Warm & homey', 'Clean & modern', 'Bold & playful', 'Premium & refined'].forEach(function(label) {
       var chip = document.createElement('div');
       chip.className = 'chip';
       chip.setAttribute('role', 'button');
       chip.setAttribute('tabindex', '0');
-      chip.innerHTML = item.icon + ' ' + item.label;
-      (function(label) {
-        chip.addEventListener('click', function() { choose(label); });
+      chip.textContent = label;
+      (function(l) {
+        chip.addEventListener('click', function() { choose(l); });
         chip.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(label); }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(l); }
         });
-      })(item.label);
+      })(label);
       grp.appendChild(chip);
     });
     thread.appendChild(grp);
@@ -985,7 +1087,8 @@
             '<span class="hcard-attr">' + d.info[3][1] + '</span>' +
           '</div>' +
           '<div class="hcard-price">From ' + d.info[2][1] + '</div>' +
-          '<button class="hcard-cta">Choose ' + d.name.split(' ')[0] + '</button>' +
+          '<div class="hcard-secured">Secured payment - released when you approve</div>' +
+          '<button class="hcard-cta">Send Brief</button>' +
         '</div>';
       card.querySelector('.hcard-cta').addEventListener('click', function() {
         chooseSeller(d);
@@ -999,9 +1102,21 @@
   }
 
   var sellerDone = false;
-  function chooseSeller(d) {
+  function findSeller(card) {
     if (sellerDone) return;
     sellerDone = true;
+    card.style.transition = 'opacity 0.2s';
+    card.style.opacity = '0';
+    setTimeout(function() {
+      card.remove();
+      playAI(
+        ['On it. Here are your 3 strongest matches — swipe to compare.'],
+        function() { setTimeout(function() { showSearching(addCarousel); }, 200); }
+      );
+    }, 220);
+  }
+
+  function chooseSeller(d) {
     var carousel = thread.querySelector('.hscroll-wrap');
     if (carousel) {
       carousel.style.transition = 'opacity 0.25s';
@@ -1009,57 +1124,64 @@
       setTimeout(function() { carousel.remove(); }, 260);
     }
     setTimeout(function() {
-      addUser(d.name);
-      playAI(
-        ['Here\'s what I\'ll send to <strong>' + d.name.split(' ')[0] + '</strong>:'],
-        function() { addBriefCard(d); pinBottom(); }
-      );
-    }, 320);
-  }
-
-  function addBriefCard(d) {
-    var card = document.createElement('div');
-    card.className = 'brief-card';
-    card.innerHTML =
-      '<div class="brief-row"><span class="bl">Category</span><span class="bv">Brand identity</span></div>' +
-      '<div class="brief-row"><span class="bl">Budget</span><span class="bv">First project</span></div>' +
-      '<div class="brief-row"><span class="bl">Timeline</span><span class="bv">Within a month</span></div>' +
-      '<div class="brief-row last"><span class="bl">Tone</span><span class="bv">Warm, homey</span></div>' +
-      '<div class="brief-quote">“I\'m opening a bakery and want it to feel real, not generic”</div>' +
-      '<div class="brief-actions">' +
-        '<button class="btn-edit">Edit</button>' +
-        '<button class="btn-send">Send to ' + d.name.split(' ')[0] + '</button>' +
-      '</div>';
-    thread.appendChild(card);
-    card.querySelector('.btn-send').addEventListener('click', function() { sendBrief(d, card); });
-    pinBottom();
-  }
-
-  var briefSent = false;
-  function sendBrief(d, card) {
-    if (briefSent) return;
-    briefSent = true;
-    card.style.transition = 'opacity 0.2s';
-    card.style.opacity = '0';
-    setTimeout(function() {
-      card.remove();
+      addUser('Send Brief to ' + d.name.split(' ')[0]);
       var ck = document.createElement('div');
       ck.className = 'ck-inline';
       ck.innerHTML =
         '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
-        ' Sent to ' + d.name.split(' ')[0] + ' · replies within 24h';
+        ' Brief sent to ' + d.name.split(' ')[0] + ' - replies within 24h';
       thread.appendChild(ck);
       pinBottom();
       playAI(
         [
-          'One more thing —',
+          'Done! Your brief is with <strong>' + d.name.split(' ')[0] + '</strong>.',
           '90% of people opening a food business also need a <strong>social media kit</strong> at launch.',
           'Covers, story templates, palette — most designers here bundle it with branding.',
           'Want me to find someone for that too?'
         ],
         function() { addUpsellChips(); pinBottom(); }
       );
-    }, 220);
+    }, 320);
+  }
+
+  function addBriefCard() {
+    var vibeMap = {
+      'Warm & homey': 'Artisan, inviting, community-focused',
+      'Clean & modern': 'Minimal, contemporary, professional',
+      'Bold & playful': 'High-energy, fun, memorable',
+      'Premium & refined': 'Elegant, sophisticated, aspirational'
+    };
+    var budgetMap = {
+      'Under $500': '$300-$500',
+      'Around $800': '$700-$900',
+      'Over $1,000': '$1,000+',
+      'Not sure yet': 'Flexible'
+    };
+    var startMap = {
+      'Completely fresh': 'No existing assets',
+      'I have a name': 'Business name provided',
+      'I have some basics': 'Partial assets provided'
+    };
+    var card = document.createElement('div');
+    card.className = 'brief-card';
+    card.innerHTML =
+      '<div class="brief-section-label">What you told me</div>' +
+      '<div class="brief-row"><span class="bl">Your goal</span><span class="bv">Opening a bakery next month</span></div>' +
+      '<div class="brief-row"><span class="bl">Budget</span><span class="bv">' + (collectedData.budget || 'Not sure yet') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Starting point</span><span class="bv">' + (collectedData.startingPoint || 'Completely fresh') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Feel</span><span class="bv">' + (collectedData.vibe || 'Warm & homey') + '</span></div>' +
+      '<div class="brief-divider"></div>' +
+      '<div class="brief-section-label">What I\'ll ask for</div>' +
+      '<div class="brief-row"><span class="bl">Deliverable</span><span class="bv">Logo & brand identity system</span></div>' +
+      '<div class="brief-row"><span class="bl">Budget range</span><span class="bv">' + (budgetMap[collectedData.budget] || 'Flexible') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Starting point</span><span class="bv">' + (startMap[collectedData.startingPoint] || 'No existing assets') + '</span></div>' +
+      '<div class="brief-row last"><span class="bl">Tone & style</span><span class="bv">' + (vibeMap[collectedData.vibe] || 'Artisan, inviting') + '</span></div>' +
+      '<div class="brief-actions">' +
+        '<button class="btn-send">Looks right - find me someone</button>' +
+      '</div>';
+    thread.appendChild(card);
+    card.querySelector('.btn-send').addEventListener('click', function() { findSeller(card); });
+    pinBottom();
   }
 
   function addUpsellChips() {
@@ -1095,8 +1217,8 @@
   function choose(label) {
     if (done) return;
     done = true;
+    collectedData.vibe = label;
 
-    /* fade out the chip group, then play the conversation forward */
     chipGroup.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
     chipGroup.style.opacity = '0';
     chipGroup.style.transform = 'translateY(6px)';
@@ -1104,14 +1226,9 @@
     setTimeout(function() {
       chipGroup.remove();
       addUser(label);
-
       playAI(
-        [
-          'Got it —',
-          'Matching for <strong>' + label.toLowerCase() + '</strong>. Here are your 3 strongest matches.',
-          'Swipe to compare, tap a card to open the full profile.'
-        ],
-        function() { setTimeout(function() { showSearching(addCarousel); }, 220); }
+        ["Here's what I've put together — take a look."],
+        function() { addBriefCard(); pinBottom(); }
       );
     }, 250);
   }
