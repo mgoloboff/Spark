@@ -919,13 +919,52 @@
       playAI(
         [
           'Great — so <strong>' + primary + '</strong> first.',
-          'For a bakery, the best person for this is usually a brand identity designer who works with food businesses. They know how to make your sign, packaging, and Instagram all feel warm, professional, and consistent from day one — before a single customer walks in.',
-          'Before I find the right one for you, tell me a bit more:'
+          'For a bakery, the best person for this is usually a brand identity designer who works with food businesses — someone who knows how to make your sign, packaging, and Instagram feel warm, professional, and consistent from day one.'
         ],
-        function() { createBudgetChips(); pinBottom(); }
+        function() {
+          addPreviewCarousel(function() {
+            playAI(
+              ['These are my top 3 picks right now. Want me to narrow it down to the perfect one for you? Just tell me a bit more:'],
+              function() { createBudgetChips(); pinBottom(); }
+            );
+          });
+        }
       );
       selectedScope = [];
     }, 250);
+  }
+
+  function addPreviewCarousel(cb) {
+    var wrap = document.createElement('div');
+    wrap.className = 'hscroll-wrap';
+    var scroll = document.createElement('div');
+    scroll.className = 'hscroll';
+
+    DESIGNERS.forEach(function(d) {
+      var card = document.createElement('div');
+      card.className = 'hcard';
+      card.innerHTML =
+        '<div class="hcard-img">' +
+          '<img src="' + d.avatarSrc + '" alt="' + d.name + '">' +
+          '<div class="hcard-badge">' + d.badge + '</div>' +
+        '</div>' +
+        '<div class="hcard-body">' +
+          '<div class="hcard-name">' + d.name + '</div>' +
+          '<div class="hcard-role">' + d.role + ' · ' + d.company + '</div>' +
+          '<div class="hcard-attrs">' +
+            '<span class="hcard-attr">' + d.info[0][1] + '</span>' +
+            '<span class="hcard-attr">' + d.info[1][1] + ' projects</span>' +
+            '<span class="hcard-attr">' + d.info[3][1] + '</span>' +
+          '</div>' +
+          '<div class="hcard-price">From ' + d.info[2][1] + '</div>' +
+        '</div>';
+      scroll.appendChild(card);
+    });
+
+    wrap.appendChild(scroll);
+    thread.appendChild(wrap);
+    pinBottom();
+    if (cb) setTimeout(cb, 400);
   }
 
   function createBudgetChips() {
