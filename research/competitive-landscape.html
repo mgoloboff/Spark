@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitive Landscape — Fuzzy Need</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #fff;
+    color: #111;
+    line-height: 1.65;
+    padding: 64px 32px;
+  }
+
+  .container { max-width: 760px; margin: 0 auto; }
+
+  /* Header */
+  .header { margin-bottom: 72px; }
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .question {
+    font-size: 16px;
+    color: #555;
+    max-width: 540px;
+  }
+
+  /* Competitor block */
+  .competitor { margin-bottom: 80px; }
+
+  .comp-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .comp-name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+  .badge-gap    { background: #fee2e2; color: #991b1b; }
+  .badge-signal { background: #dcfce7; color: #166534; }
+  .badge-ref    { background: #ede9fe; color: #5b21b6; }
+
+  .comp-desc {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 24px;
+  }
+
+  /* Image */
+  .img-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 20px;
+  }
+  .img-wrap img { width: 100%; display: block; }
+
+  /* Findings */
+  .findings { display: flex; flex-direction: column; gap: 12px; }
+
+  .finding {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid #f0f0f0;
+  }
+  .finding:first-child { border-top: none; }
+
+  .finding-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #666;
+    padding-top: 1px;
+  }
+  .finding-text {
+    font-size: 15px;
+    color: #222;
+  }
+  .finding-text strong { color: #111; }
+
+  /* Callout */
+  .callout {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+  }
+  .callout-gap    { background: #fff1f1; }
+  .callout-signal { background: #f0fdf4; }
+  .callout-note   { background: #f5f5f5; }
+
+  /* Divider */
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: #e5e5e5;
+    margin: 0 0 80px;
+  }
+
+  /* Gap section */
+  .gap {
+    background: #111;
+    color: #fff;
+    border-radius: 16px;
+    padding: 40px 44px;
+    margin-top: 40px;
+  }
+  .gap h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .gap-lead { font-size: 15px; color: #999; margin-bottom: 28px; line-height: 1.65; }
+
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pillar {
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .pillar-top { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .pillar-sub { font-size: 12px; color: #aaa; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Fuzzy Need:<br>מה כבר קיים?</h1>
+    <p class="question">שלושה מוצרים שמנסים לפתור את הרגע שבו הקונה לא יודע מה לבקש — ומה אנחנו לומדים מכל אחד.</p>
+  </div>
+
+
+  <!-- 1. Fiverr Mira -->
+  <div class="competitor">
+    <div class="comp-label">
+      <span class="comp-name">Fiverr Mira</span>
+      <span class="badge badge-gap">מה Fiverr כבר ניסתה</span>
+    </div>
+    <div class="comp-desc">AI headhunter ל-Fiverr Pro — B2B, desktop. נבדק ישירות, דצמבר 2025.</div>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="finding-label">מה עובד</div>
+        <div class="finding-text">שפה של תוצאות: <strong>"Build a recognizable brand"</strong> ולא "Logo Design". הקונה לא צריך לדעת את שם הקטגוריה.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-label">איפה זה נשבר</div>
+        <div class="finding-text">Desktop-only — split panel בלתי אפשרי במובייל. שפת B2B: "AI headhunter", "talent", "About the client." ה-flow הטוב מופעל רק כ-fallback נסתר.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-label">ה-insight</div>
+        <div class="finding-text">Mira = multiple choice quiz → <strong>המשתמש בוחר.</strong> הפתרון שלנו = שיחה → <strong>ה-AI ממליץ עם הסבר.</strong></div>
+      </div>
+    </div>
+
+    <div class="callout callout-gap">
+      Mira יכולה לעשות את מה שאנחנו רוצים — אבל רק כ-fallback נסתר, desktop-only, בשפת B2B, ועם אחריות ההחלטה אצל המשתמש.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- 2. ChatGPT Shopping -->
+  <div class="competitor">
+    <div class="comp-label">
+      <span class="comp-name">ChatGPT Shopping</span>
+      <span class="badge badge-signal">ה-pattern המתגבש</span>
+    </div>
+    <div class="comp-desc">AI shopping assistant. נבדק ישירות, דצמבר 2025. ה-flow: "אני נכנסת לבית חדש ולא יודעת מה לקנות."</div>
+
+    <div class="img-wrap">
+      <img src="screenshots/chatgpt-shopping-checklist.png" alt="ChatGPT Shopping — Checklist Generation">
+    </div>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="finding-label">מה לראות</div>
+        <div class="finding-text">
+          <strong>שלב 1:</strong> "אני נכנסת לבית חדש ולא יודעת מה צריך." — AI יוצר checklist מלא של 83 פריטים לפי חדרים. הוא מביא את המבנה, לא המשתמשת.<br>
+          <strong>שלב 2:</strong> "סמני מה חסר לכם" — UI interactivity בתוך ה-chat. אין הפניה לדף חיצוני.<br>
+          <strong>שלב 3:</strong> 3 שאלות הבהרה (חומר? שימוש? תקציב?) ← progressive narrowing.<br>
+          <strong>שלב 4:</strong> <strong>המלצה 1 ספציפית</strong> — מוצר, מחיר, חנות, קופון.
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-label">ה-insight</div>
+        <div class="finding-text">
+          83 פריטים → 3 מסומנים → שאלות הבהרה → <strong>המלצה אחת.</strong> ה-AI לא שואל "מה את צריכה?" — הוא מביא את המבנה, והמשתמשת רק מסמנת. זה Gen UI: ה-AI יוצר ממשק בתוך ה-chat לפי הקונטקסט.
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-label">ה-reasoning</div>
+        <div class="finding-text">
+          Section שלם: <strong>"למה בחרתי בו ולא בסטים האחרים?"</strong> — AI מסביר את ה-tradeoffs במפורש. לא רק מה לקנות — למה <em>זה</em> ולא <em>האחרים.</em> גם badge: <strong>"מומלץ לקנייה"</strong> — ה-AI מחליט, לא רק מציג.
+        </div>
+      </div>
+    </div>
+
+    <div class="img-wrap" style="margin-top:20px">
+      <img src="screenshots/chatgpt-shopping-rec.png" alt="ChatGPT Shopping — Final Recommendation with Reasoning">
+    </div>
+
+    <div class="callout callout-signal">
+      <strong>האיתות:</strong> ChatGPT הוכיח את כל ה-pattern בשיחה אחת: fuzzy need → structured checklist → clarification → <strong>single recommendation with reasoning.</strong> הflow כולו בchat, ללא הפניה לדף חיצוני. זה כבר הstandard. Fiverr עדיין search-first.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- 3. Thumbtack -->
+  <div class="competitor">
+    <div class="comp-label">
+      <span class="comp-name">Thumbtack AI</span>
+      <span class="badge badge-ref">הביצוע הכי קרוב לנו</span>
+    </div>
+    <div class="comp-desc">פלטפורמת שירותי בית. ה-flow החדש נבדק ישירות, אפריל 2026.</div>
+
+    <div class="img-wrap">
+      <img src="screenshots/thumbtack-ai-flow.png" alt="Thumbtack AI — 4-screen flow">
+    </div>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="finding-label">מה לראות</div>
+        <div class="finding-text">
+          <strong>מסך 1:</strong> "Ramble away" — input פתוח עם photo + voice. לא search bar.<br>
+          <strong>מסך 2:</strong> AI מבקש תמונה כחלק מה-clarification.<br>
+          <strong>מסך 3:</strong> "Your best matches" עם reasoning מפורש לכל match + "Generated by AI" label.<br>
+          <strong>מסך 4:</strong> AI-generated project brief + tracking "Waiting for response."
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-label">ה-insight</div>
+        <div class="finding-text">הם עשו בדיוק מה שאנחנו מציעים — <strong>אבל לאינסטלטורים, לא לפרילנסרים יצירתיים.</strong> הbrief שה-AI כותב, ה-reasoning לכל match, ה-"Generated by AI" label — כל אלה validation לכיוון שלנו.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-label">עדכון 2026</div>
+        <div class="finding-text">Thumbtack כבר חי <strong>בתוך Claude</strong> ו-<strong>ChatGPT</strong> כ-integration. AI assistants הופכים ל-distribution channel — הפלטפורמה שתפספס את זה תפסיד top of funnel.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-note">
+      <em>"Instead of asking homeowners to turn their problem into the right keywords, we've replaced traditional search altogether."</em><br>
+      <span style="font-size:12px;color:#555;margin-top:4px;display:block">Marco Zappacosta, מנכ"ל Thumbtack</span>
+    </div>
+  </div>
+
+
+  <!-- Gap -->
+  <div class="gap">
+    <h2>הפער שלא נפתר</h2>
+    <p class="gap-lead">
+      Thumbtack הוכיח שה-pattern עובד לשירותים consumer. Amazon ו-ChatGPT הוכיחו שהוא עובד לmatch מוצרים. Fiverr Mira ניסתה — ולא הגיעה לconsumer.<br><br>
+      <strong style="color:#fff">אף אחד לא עשה את זה לשירותים יצירתיים, במובייל, לconsumer ראשוני.</strong>
+    </p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-top">ChatGPT-style discovery</div>
+        <div class="pillar-sub">Clarification first, results second</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-top">Thumbtack-style reasoning</div>
+        <div class="pillar-sub">הסבר explicit למה כל match</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-top">Mobile-first</div>
+        <div class="pillar-sub">יד אחת, כמה דקות</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-top">Fiverr marketplace</div>
+        <div class="pillar-sub">Catalog קיים, עשרות אלפי sellers</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

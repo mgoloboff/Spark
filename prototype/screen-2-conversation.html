@@ -179,8 +179,8 @@
   /* fade hint that the conversation scrolls up */
   .scroll-fade {
     position: absolute;
-    top: 93px; left: 0; right: 0; height: 24px;
-    background: linear-gradient(to bottom, rgba(242,249,249,0.95), transparent);
+    top: 93px; left: 0; right: 0; height: 48px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.95), transparent);
     pointer-events: none; z-index: 2;
   }
 
@@ -195,7 +195,7 @@
   }
 
   /* AI row = avatar + bubble */
-  .ai-row { display: flex; align-items: flex-end; gap: 9px; max-width: 86%; }
+  .ai-row { display: flex; align-items: flex-end; gap: 9px; max-width: 100%; }
   .ai-avatar { display: none; }
 
   .msg-ai {
@@ -328,7 +328,7 @@
   /* ---------- Clarifying panel (all 3 questions together) ---------- */
   .clarify-panel {
     margin-left: 0;
-    margin-right: 44px;
+    margin-right: 0;
     background: rgba(255,255,255,0.78);
     border: 1px solid rgba(255,255,255,0.72);
     border-radius: 16px;
@@ -1373,7 +1373,7 @@
     var d = DESIGNERS[0];
     var wrap = document.createElement('div');
     wrap.className = 'best-match-wrap';
-    wrap.style.cssText = 'margin-left: 44px; max-width: calc(100% - 60px); animation: fadeUp 0.35s ease both;';
+    wrap.style.cssText = 'margin-left: 0; max-width: 100%; animation: fadeUp 0.35s ease both;';
     var card = document.createElement('div');
     card.className = 'hcard';
     card.style.cssText = 'width: 100%; box-sizing: border-box;';
