@@ -839,7 +839,7 @@
   var LEAD_AVATAR = 'lead-avatar.jpg';
   var done = false;
   var inputReady = false;
-  var DEMO_MSG = 'Opening a bakery next month';
+  var DEMO_MSG = 'Opening a store';
   var inputbar = document.querySelector('.inputbar');
   var ph = document.querySelector('.ib-placeholder');
   var sendBtn = document.querySelector('.ib-voice');
@@ -891,7 +891,7 @@
     grp.className = 'chip-group';
     grp.id = 'starter-chips';
     grp.style.animation = 'fadeUp 0.5s ease 0.2s both';
-    var starters = ["Opening a bakery next month", "I want to improve my business", "I don't know where to start"];
+    var starters = ["Opening a store", "I want to improve my business", "I don't know where to start"];
     var hintEl = document.createElement('div');
     hintEl.className = 'chip-hint';
     hintEl.textContent = 'Pick one, or just tell me';
@@ -900,12 +900,8 @@
       var chip = document.createElement('div');
       chip.className = 'chip';
       chip.textContent = label;
-      chip.setAttribute('role', 'button');
-      chip.setAttribute('tabindex', '0');
-      chip.addEventListener('click', function() { startConversation(label); });
-      chip.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startConversation(label); }
-      });
+      chip.style.cursor = 'default';
+      chip.style.pointerEvents = 'none';
       grp.appendChild(chip);
     });
     thread.appendChild(grp);
