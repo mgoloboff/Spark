@@ -231,6 +231,71 @@
     margin-bottom: 1px;
     padding-left: 2px;
   }
+
+  /* ---------- Scope grid (bakery services) ---------- */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .scope-chip {
+    background: var(--card-fill-strong);
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .scope-chip:active { transform: scale(0.96); }
+  .scope-chip-selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .scope-chip-icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
+  .scope-chip-label { font-size: 13px; font-weight: 600; color: var(--mc-text); line-height: 1.25; flex: 1; }
+  .scope-chip-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #c3c6d4;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: transparent;
+    background: transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .scope-chip-selected .scope-chip-check {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .scope-cta {
+    width: 100%;
+    margin-top: 10px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+    display: none;
+  }
+  .scope-cta:active { transform: scale(0.97); opacity: 0.9; }
   .chip {
     display: inline-flex; align-items: center; gap: 7px;
     background: var(--card-fill);
@@ -733,7 +798,7 @@
     grp.className = 'chip-group';
     grp.id = 'starter-chips';
     grp.style.animation = 'fadeUp 0.5s ease 0.2s both';
-    var starters = ["I'm opening a new business", "I want to improve my business", "I don't know where to start"];
+    var starters = ["Opening a bakery next month", "I want to improve my business", "I don't know where to start"];
     var hintEl = document.createElement('div');
     hintEl.className = 'chip-hint';
     hintEl.textContent = 'Pick one, or just tell me';
@@ -764,50 +829,112 @@
       starterGrp.remove();
       addUser(text);
       playAI(
-        ['Sounds like you need a <strong>logo and brand identity</strong> for the launch — something that works on your sign, packaging, and Instagram. Sound right?'],
-        function() { createConfirmChips(); pinBottom(); }
+        ['Opening a bakery — love it! 🥐 Here\'s everything founders usually need before opening day. Check off what\'s still on your list:'],
+        function() { createScopeChips(); pinBottom(); }
       );
     }, 250);
   }
 
-  var collectedData = { budget: '', startingPoint: '', vibe: '' };
+  var collectedData = { scope: '', budget: '', startingPoint: '', vibe: '' };
+  var selectedScope = [];
 
-  function createConfirmChips() {
-    var grp = document.createElement('div');
-    grp.className = 'chip-group';
-    ['Yes, exactly', 'Let me adjust'].forEach(function(label) {
+  var SCOPE_ITEMS = [
+    { icon: '🎨', label: 'Logo & branding' },
+    { icon: '📋', label: 'Menu design' },
+    { icon: '🌐', label: 'Website' },
+    { icon: '📸', label: 'Food photography' },
+    { icon: '📦', label: 'Packaging' },
+    { icon: '📱', label: 'Social media' },
+    { icon: '🪧', label: 'Signage' },
+    { icon: '📢', label: 'Marketing materials' },
+  ];
+
+  function createScopeChips() {
+    var wrapper = document.createElement('div');
+    wrapper.style.marginLeft = '44px';
+    wrapper.style.maxWidth = 'calc(86% - 44px)';
+
+    var hint = document.createElement('div');
+    hint.className = 'chip-hint';
+    hint.style.marginBottom = '8px';
+    hint.textContent = 'Mark everything you still need';
+    wrapper.appendChild(hint);
+
+    var grid = document.createElement('div');
+    grid.className = 'scope-grid';
+
+    var cta = document.createElement('button');
+    cta.className = 'scope-cta';
+    cta.textContent = "Let's find the right people →";
+
+    SCOPE_ITEMS.forEach(function(item) {
       var chip = document.createElement('div');
-      chip.className = 'chip';
-      chip.setAttribute('role', 'button');
-      chip.setAttribute('tabindex', '0');
-      chip.textContent = label;
-      (function(l) {
-        chip.addEventListener('click', function() { confirmDeliverable(l, grp); });
-        chip.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); confirmDeliverable(l, grp); }
-        });
-      })(label);
-      grp.appendChild(chip);
+      chip.className = 'scope-chip';
+      chip.innerHTML =
+        '<div class="scope-chip-icon">' + item.icon + '</div>' +
+        '<div class="scope-chip-label">' + item.label + '</div>' +
+        '<div class="scope-chip-check">✓</div>';
+      (function(it) {
+        chip.addEventListener('click', function() { toggleScopeChip(chip, it, cta); });
+      })(item);
+      grid.appendChild(chip);
     });
-    thread.appendChild(grp);
+
+    wrapper.appendChild(grid);
+    wrapper.appendChild(cta);
+    cta.addEventListener('click', function() { submitScope(wrapper); });
+    thread.appendChild(wrapper);
+    pinBottom();
   }
 
-  function confirmDeliverable(label, grp) {
-    grp.style.transition = 'opacity 0.25s ease';
-    grp.style.opacity = '0';
+  function toggleScopeChip(chip, item, cta) {
+    var idx = selectedScope.indexOf(item.label);
+    if (idx === -1) {
+      selectedScope.push(item.label);
+      chip.classList.add('scope-chip-selected');
+    } else {
+      selectedScope.splice(idx, 1);
+      chip.classList.remove('scope-chip-selected');
+    }
+    cta.style.display = selectedScope.length > 0 ? 'block' : 'none';
+    pinBottom();
+  }
+
+  function submitScope(wrapper) {
+    var items = selectedScope.slice();
+    var primary = items[0];
+    var label = items.join(', ');
+    collectedData.scope = label;
+
+    wrapper.style.transition = 'opacity 0.25s ease';
+    wrapper.style.opacity = '0';
     setTimeout(function() {
-      grp.remove();
-      addUser(label);
+      wrapper.remove();
+      var userMsg = items.map(function(s) {
+        var found = SCOPE_ITEMS.find(function(x) { return x.label === s; });
+        return found ? found.icon + ' ' + s : s;
+      }).join('  ');
+      addUser(userMsg);
+
       playAI(
-        ['Do you have a rough budget in mind?'],
+        [
+          'Great — so <strong>' + primary + '</strong> first.',
+          'For a bakery, the best person for this is usually a brand identity designer who works with food businesses. They know how to make your sign, packaging, and Instagram all feel warm, professional, and consistent from day one — before a single customer walks in.',
+          'Before I find the right one for you, tell me a bit more:'
+        ],
         function() { createBudgetChips(); pinBottom(); }
       );
+      selectedScope = [];
     }, 250);
   }
 
   function createBudgetChips() {
     var grp = document.createElement('div');
     grp.className = 'chip-group';
+    var budgetHint = document.createElement('div');
+    budgetHint.className = 'chip-hint';
+    budgetHint.textContent = 'Rough budget?';
+    grp.appendChild(budgetHint);
     ['Under $500', 'Around $800', 'Over $1,000', 'Not sure yet'].forEach(function(label) {
       var chip = document.createElement('div');
       chip.className = 'chip';
@@ -830,7 +957,7 @@
       grp.remove();
       addUser(label);
       playAI(
-        ['Are you starting from scratch, or do you have anything already?'],
+        ['Nice! And what do you already have to work with?'],
         function() { createStartingPointChips(); pinBottom(); }
       );
     }, 250);
