@@ -325,6 +325,97 @@
     color: var(--text-secondary);
   }
 
+  /* ---------- Clarifying panel (all 3 questions together) ---------- */
+  .clarify-panel {
+    margin-left: 0;
+    margin-right: 44px;
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(255,255,255,0.72);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px -8px rgba(23,51,40,0.18);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .clarify-section {
+    padding: 13px 15px 9px;
+  }
+  .clarify-section + .clarify-section {
+    border-top: 1px solid rgba(0,0,0,0.07);
+  }
+  .clarify-q {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 9px;
+  }
+  .clarify-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 2px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .clarify-option:active { background: rgba(26,107,40,0.06); }
+  .clarify-radio {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #c3c6d4;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .clarify-radio::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .clarify-option-selected .clarify-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .clarify-option-selected .clarify-radio::after { opacity: 1; }
+  .clarify-option-label {
+    font-size: 13.5px;
+    color: var(--text-primary);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .clarify-option-selected .clarify-option-label {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .clarify-cta-wrap {
+    padding: 10px 15px 13px;
+    border-top: 1px solid rgba(0,0,0,0.07);
+  }
+  .clarify-cta {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 20px;
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .clarify-cta:active { transform: scale(0.97); opacity: 0.9; }
+
   /* ---------- Footer / input ---------- */
   .footer {
     flex-shrink: 0;
@@ -507,7 +598,7 @@
     to   { opacity: 1; transform: none; }
   }
   .hscroll-wrap {
-    margin: 6px -20px 2px;
+    margin: 6px 0 2px;
     animation: genIn 0.5s cubic-bezier(.2,.7,.3,1) both;
   }
   .hscroll {
@@ -516,7 +607,7 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    padding: 4px 20px 14px;
+    padding: 4px 0 14px;
     scrollbar-width: none;
   }
   .hscroll::-webkit-scrollbar { display: none; }
@@ -835,7 +926,7 @@
     }, 250);
   }
 
-  var collectedData = { scope: '', budget: '', startingPoint: '', vibe: '' };
+  var collectedData = { scope: '', audience: '', specialty: '', startingPoint: '' };
   var selectedScope = [];
 
   var SCOPE_ITEMS = [
@@ -851,8 +942,7 @@
 
   function createScopeChips() {
     var wrapper = document.createElement('div');
-    wrapper.style.marginLeft = '44px';
-    wrapper.style.maxWidth = 'calc(86% - 44px)';
+    wrapper.style.marginLeft = '0';
 
     var hint = document.createElement('div');
     hint.className = 'chip-hint';
@@ -865,7 +955,7 @@
 
     var cta = document.createElement('button');
     cta.className = 'scope-cta';
-    cta.textContent = "Let's find the right people →";
+    cta.textContent = "Let's make it happen →";
 
     SCOPE_ITEMS.forEach(function(item) {
       var chip = document.createElement('div');
@@ -924,8 +1014,8 @@
         function() {
           addPreviewCarousel(function() {
             playAI(
-              ['These are my top 3 picks right now. Want me to narrow it down to the perfect one for you? Just tell me a bit more:'],
-              function() { createBudgetChips(); pinBottom(); }
+              ['These are my top 3 picks. I pre-filled what I think fits your bakery — adjust anything that’s off:'],
+              function() { createClarifyingPanel(); pinBottom(); }
             );
           });
         }
@@ -967,95 +1057,92 @@
     if (cb) setTimeout(cb, 400);
   }
 
-  function createBudgetChips() {
-    var grp = document.createElement('div');
-    grp.className = 'chip-group';
-    var budgetHint = document.createElement('div');
-    budgetHint.className = 'chip-hint';
-    budgetHint.textContent = 'Rough budget?';
-    grp.appendChild(budgetHint);
-    ['Under $500', 'Around $800', 'Over $1,000', 'Not sure yet'].forEach(function(label) {
-      var chip = document.createElement('div');
-      chip.className = 'chip';
-      chip.setAttribute('role', 'button');
-      chip.setAttribute('tabindex', '0');
-      chip.textContent = label;
-      (function(l) {
-        chip.addEventListener('click', function() { chooseBudget(l, grp); });
-      })(label);
-      grp.appendChild(chip);
+  var CLARIFY_QUESTIONS = [
+    {
+      key: 'audience',
+      q: 'Who are you baking for?',
+      options: ['Neighborhood families', 'Young professionals', 'Social media foodies', 'Mixed crowd'],
+      preset: 'Neighborhood families'
+    },
+    {
+      key: 'specialty',
+      q: "What’s your bakery known for?",
+      options: ['Artisan sourdough', 'Pastries & coffee', 'Custom cakes', 'A bit of everything'],
+      preset: 'Pastries & coffee'
+    },
+    {
+      key: 'startingPoint',
+      q: 'What are you starting with?',
+      options: ['Just the idea', 'I have a name', 'I have a logo sketch', 'I have some basics'],
+      preset: 'Just the idea'
+    }
+  ];
+
+  function createClarifyingPanel() {
+    CLARIFY_QUESTIONS.forEach(function(q) { collectedData[q.key] = q.preset; });
+
+    var panel = document.createElement('div');
+    panel.className = 'clarify-panel';
+
+    CLARIFY_QUESTIONS.forEach(function(qDef) {
+      var section = document.createElement('div');
+      section.className = 'clarify-section';
+
+      var label = document.createElement('div');
+      label.className = 'clarify-q';
+      label.textContent = qDef.q;
+      section.appendChild(label);
+
+      qDef.options.forEach(function(opt) {
+        var row = document.createElement('div');
+        row.className = 'clarify-option' + (opt === qDef.preset ? ' clarify-option-selected' : '');
+        row.setAttribute('role', 'radio');
+        row.setAttribute('aria-checked', opt === qDef.preset ? 'true' : 'false');
+        row.innerHTML = '<div class="clarify-radio"></div><div class="clarify-option-label">' + opt + '</div>';
+        (function(o, sec, key) {
+          row.addEventListener('click', function() {
+            sec.querySelectorAll('.clarify-option').forEach(function(r) {
+              r.classList.remove('clarify-option-selected');
+              r.setAttribute('aria-checked', 'false');
+            });
+            row.classList.add('clarify-option-selected');
+            row.setAttribute('aria-checked', 'true');
+            collectedData[key] = o;
+          });
+        })(opt, section, qDef.key);
+        section.appendChild(row);
+      });
+
+      panel.appendChild(section);
     });
-    thread.appendChild(grp);
+
+    var ctaWrap = document.createElement('div');
+    ctaWrap.className = 'clarify-cta-wrap';
+    var cta = document.createElement('button');
+    cta.className = 'clarify-cta';
+    cta.textContent = 'Looks right →';
+    cta.addEventListener('click', function() { submitClarifying(panel); });
+    ctaWrap.appendChild(cta);
+    panel.appendChild(ctaWrap);
+
+    thread.appendChild(panel);
+    pinBottom();
   }
 
-  function chooseBudget(label, grp) {
-    collectedData.budget = label;
-    grp.style.transition = 'opacity 0.25s ease';
-    grp.style.opacity = '0';
+  function submitClarifying(panel) {
+    if (done) return;
+    done = true;
+    panel.style.transition = 'opacity 0.25s ease';
+    panel.style.opacity = '0';
     setTimeout(function() {
-      grp.remove();
-      addUser(label);
+      panel.remove();
+      var msg = collectedData.audience + ' · ' + collectedData.specialty + ' · ' + collectedData.startingPoint;
+      addUser(msg);
       playAI(
-        ['Nice! And what do you already have to work with?'],
-        function() { createStartingPointChips(); pinBottom(); }
+        ["Based on what you told me, here’s your best match:"],
+        function() { addBestMatchCard(); pinBottom(); }
       );
     }, 250);
-  }
-
-  function createStartingPointChips() {
-    var grp = document.createElement('div');
-    grp.className = 'chip-group';
-    ['Completely fresh', 'I have a name', 'I have some basics'].forEach(function(label) {
-      var chip = document.createElement('div');
-      chip.className = 'chip';
-      chip.setAttribute('role', 'button');
-      chip.setAttribute('tabindex', '0');
-      chip.textContent = label;
-      (function(l) {
-        chip.addEventListener('click', function() { chooseStartingPoint(l, grp); });
-      })(label);
-      grp.appendChild(chip);
-    });
-    thread.appendChild(grp);
-  }
-
-  function chooseStartingPoint(label, grp) {
-    collectedData.startingPoint = label;
-    grp.style.transition = 'opacity 0.25s ease';
-    grp.style.opacity = '0';
-    setTimeout(function() {
-      grp.remove();
-      addUser(label);
-      playAI(
-        ['How do you want people to <em>feel</em> when they see your brand?'],
-        function() { createVibeChips(); pinBottom(); }
-      );
-    }, 250);
-  }
-
-  function createVibeChips() {
-    var grp = document.createElement('div');
-    grp.className = 'chip-group';
-    chipGroup = grp;
-    var hintEl = document.createElement('div');
-    hintEl.className = 'chip-hint';
-    hintEl.textContent = 'Pick one';
-    grp.appendChild(hintEl);
-    ['Warm & homey', 'Clean & modern', 'Bold & playful', 'Premium & refined'].forEach(function(label) {
-      var chip = document.createElement('div');
-      chip.className = 'chip';
-      chip.setAttribute('role', 'button');
-      chip.setAttribute('tabindex', '0');
-      chip.textContent = label;
-      (function(l) {
-        chip.addEventListener('click', function() { choose(l); });
-        chip.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(l); }
-        });
-      })(label);
-      grp.appendChild(chip);
-    });
-    thread.appendChild(grp);
   }
 
   function pinBottom() { thread.scrollTop = thread.scrollHeight; }
@@ -1282,8 +1369,41 @@
     }, 220);
   }
 
+  function addBestMatchCard() {
+    var d = DESIGNERS[0];
+    var wrap = document.createElement('div');
+    wrap.className = 'best-match-wrap';
+    wrap.style.cssText = 'margin-left: 44px; max-width: calc(100% - 60px); animation: fadeUp 0.35s ease both;';
+    var card = document.createElement('div');
+    card.className = 'hcard';
+    card.style.cssText = 'width: 100%; box-sizing: border-box;';
+    card.innerHTML =
+      '<div class="hcard-img">' +
+        '<img src="' + d.avatarSrc + '" alt="' + d.name + '">' +
+        '<div class="hcard-badge">' + d.badge + '</div>' +
+      '</div>' +
+      '<div class="hcard-body">' +
+        '<div class="hcard-name">' + d.name + '</div>' +
+        '<div class="hcard-role">' + d.role + ' · ' + d.company + '</div>' +
+        '<div class="hcard-attrs">' +
+          '<span class="hcard-attr">' + d.info[0][1] + '</span>' +
+          '<span class="hcard-attr">' + d.info[1][1] + ' projects</span>' +
+          '<span class="hcard-attr">' + d.info[3][1] + '</span>' +
+        '</div>' +
+        '<div class="hcard-price">From ' + d.info[2][1] + '</div>' +
+        '<div class="hcard-secured">Secured payment - released when you approve</div>' +
+        '<button class="hcard-cta">Send Brief</button>' +
+      '</div>';
+    card.querySelector('.hcard-cta').addEventListener('click', function() {
+      chooseSeller(d);
+    });
+    wrap.appendChild(card);
+    thread.appendChild(wrap);
+    pinBottom();
+  }
+
   function chooseSeller(d) {
-    var carousel = thread.querySelector('.hscroll-wrap');
+    var carousel = thread.querySelector('.hscroll-wrap') || thread.querySelector('.best-match-wrap');
     if (carousel) {
       carousel.style.transition = 'opacity 0.25s';
       carousel.style.opacity = '0';
@@ -1311,21 +1431,22 @@
   }
 
   function addBriefCard() {
-    var vibeMap = {
-      'Warm & homey': 'Artisan, inviting, community-focused',
-      'Clean & modern': 'Minimal, contemporary, professional',
-      'Bold & playful': 'High-energy, fun, memorable',
-      'Premium & refined': 'Elegant, sophisticated, aspirational'
+    var audienceMap = {
+      'Neighborhood families': 'Local families & regulars',
+      'Young professionals': 'Urban young professionals',
+      'Social media foodies': 'Instagram-driven food lovers',
+      'Mixed crowd': 'Broad, general audience'
     };
-    var budgetMap = {
-      'Under $500': '$300-$500',
-      'Around $800': '$700-$900',
-      'Over $1,000': '$1,000+',
-      'Not sure yet': 'Flexible'
+    var specialtyMap = {
+      'Artisan sourdough': 'Handcrafted breads & sourdough',
+      'Pastries & coffee': 'European-style pastries & café',
+      'Custom cakes': 'Celebration & custom cakes',
+      'A bit of everything': 'Full-range bakery'
     };
     var startMap = {
-      'Completely fresh': 'No existing assets',
+      'Just the idea': 'No existing assets',
       'I have a name': 'Business name provided',
+      'I have a logo sketch': 'Rough logo concept',
       'I have some basics': 'Partial assets provided'
     };
     var card = document.createElement('div');
@@ -1333,15 +1454,15 @@
     card.innerHTML =
       '<div class="brief-section-label">What you told me</div>' +
       '<div class="brief-row"><span class="bl">Your goal</span><span class="bv">Opening a bakery next month</span></div>' +
-      '<div class="brief-row"><span class="bl">Budget</span><span class="bv">' + (collectedData.budget || 'Not sure yet') + '</span></div>' +
-      '<div class="brief-row"><span class="bl">Starting point</span><span class="bv">' + (collectedData.startingPoint || 'Completely fresh') + '</span></div>' +
-      '<div class="brief-row"><span class="bl">Feel</span><span class="bv">' + (collectedData.vibe || 'Warm & homey') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Your customers</span><span class="bv">' + (collectedData.audience || 'Mixed crowd') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Known for</span><span class="bv">' + (collectedData.specialty || 'A bit of everything') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Starting point</span><span class="bv">' + (collectedData.startingPoint || 'Just the idea') + '</span></div>' +
       '<div class="brief-divider"></div>' +
       '<div class="brief-section-label">What I\'ll ask for</div>' +
       '<div class="brief-row"><span class="bl">Deliverable</span><span class="bv">Logo & brand identity system</span></div>' +
-      '<div class="brief-row"><span class="bl">Budget range</span><span class="bv">' + (budgetMap[collectedData.budget] || 'Flexible') + '</span></div>' +
-      '<div class="brief-row"><span class="bl">Starting point</span><span class="bv">' + (startMap[collectedData.startingPoint] || 'No existing assets') + '</span></div>' +
-      '<div class="brief-row last"><span class="bl">Tone & style</span><span class="bv">' + (vibeMap[collectedData.vibe] || 'Artisan, inviting') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Target audience</span><span class="bv">' + (audienceMap[collectedData.audience] || 'Broad audience') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Brand focus</span><span class="bv">' + (specialtyMap[collectedData.specialty] || 'Full-range bakery') + '</span></div>' +
+      '<div class="brief-row last"><span class="bl">Starting point</span><span class="bv">' + (startMap[collectedData.startingPoint] || 'No existing assets') + '</span></div>' +
       '<div class="brief-actions">' +
         '<button class="btn-send">Looks right - find me someone</button>' +
       '</div>';
@@ -1380,24 +1501,6 @@
     thread.appendChild(grp);
   }
 
-  function choose(label) {
-    if (done) return;
-    done = true;
-    collectedData.vibe = label;
-
-    chipGroup.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-    chipGroup.style.opacity = '0';
-    chipGroup.style.transform = 'translateY(6px)';
-
-    setTimeout(function() {
-      chipGroup.remove();
-      addUser(label);
-      playAI(
-        ["Here's what I've put together — take a look."],
-        function() { addBriefCard(); pinBottom(); }
-      );
-    }, 250);
-  }
 
 })();
 </script>
