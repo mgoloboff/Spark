@@ -176,12 +176,14 @@
   }
   .thread::-webkit-scrollbar { display: none; }
 
-  /* fade hint that the conversation scrolls up */
+  /* fade hint that the conversation scrolls up - hidden until user scrolls */
   .scroll-fade {
     position: absolute;
     top: 108px; left: 0; right: 0; height: 48px;
     background: linear-gradient(to bottom, rgba(255,255,255,0.95), transparent);
     pointer-events: none; z-index: 2;
+    opacity: 0;
+    transition: opacity 0.2s ease;
   }
 
   .day-sep {
@@ -1146,6 +1148,11 @@
   }
 
   function pinBottom() { thread.scrollTop = thread.scrollHeight; }
+
+  var scrollFadeEl = document.getElementById('scrollFade');
+  thread.addEventListener('scroll', function() {
+    scrollFadeEl.style.opacity = thread.scrollTop > 10 ? '1' : '0';
+  });
 
   function addUser(text) {
     var b = document.createElement('div');
