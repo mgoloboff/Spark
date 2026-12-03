@@ -158,7 +158,7 @@
   }
   .avatar-btn {
     width: 32px; height: 32px; border-radius: 50%;
-    background: #e8ece9 url('user-avatar.webp') center/cover no-repeat;
+    background: #e8ece9 url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces&auto=format') center/cover no-repeat;
     border: 1px solid rgba(255,255,255,0.8);
     box-shadow: var(--card-shadow);
   }
@@ -888,7 +888,7 @@
   var LEAD_AVATAR = 'lead-avatar.jpg';
   var done = false;
   var inputReady = false;
-  var DEMO_MSG = 'Opening a bakery';
+  var DEMO_MSG = "I'm opening a bakery in about a month";
   var inputbar = document.querySelector('.inputbar');
   var ph = document.querySelector('.ib-placeholder');
   var sendBtn = document.querySelector('.ib-voice');
@@ -940,7 +940,7 @@
     grp.className = 'chip-group';
     grp.id = 'starter-chips';
     grp.style.animation = 'fadeUp 0.5s ease 0.2s both';
-    var starters = ["Opening a bakery", "I want to improve my business", "I don't know where to start"];
+    var starters = ["I'm opening a bakery in about a month", "I want to improve my business", "I don't know where to start"];
     var hintEl = document.createElement('div');
     hintEl.className = 'chip-hint';
     hintEl.textContent = 'Pick one, or just tell me';
@@ -967,7 +967,7 @@
       starterGrp.remove();
       addUser(text);
       playAI(
-        ['Opening a bakery - love it! 🥐 Here\'s everything founders usually need before opening day. Check off what\'s still on your list:'],
+        ['A bakery in a month - love it! 🥐 Here\'s everything founders usually need before opening day. Check off what\'s still on your list:'],
         function() { createScopeChips(); pinBottom(); }
       );
     }, 250);
@@ -1062,7 +1062,7 @@
           addPreviewCarousel(function() {
             playAI(
               ['These are my top 3 picks. I pre-filled what I think fits your bakery - adjust anything that’s off:'],
-              function() { createClarifyingPanel(); pinBottom(); }
+              function() { createClarifyingPanel(); }
             );
           });
         }
@@ -1094,7 +1094,11 @@
             '<span class="hcard-attr">' + d.info[3][1] + '</span>' +
           '</div>' +
           '<div class="hcard-price">From ' + d.info[2][1] + '</div>' +
+          '<button class="hcard-cta">Compose message</button>' +
         '</div>';
+      card.querySelector('.hcard-cta').addEventListener('click', function() {
+        openComposeMessage(d);
+      });
       scroll.appendChild(card);
     });
 
@@ -1173,7 +1177,6 @@
     panel.appendChild(ctaWrap);
 
     thread.appendChild(panel);
-    pinBottom();
   }
 
   function submitClarifying(panel) {
@@ -1186,7 +1189,7 @@
       var msg = collectedData.audience + ' · ' + collectedData.specialty + ' · ' + collectedData.startingPoint;
       addUser(msg);
       playAI(
-        ["Based on what you told me, here’s your best match:"],
+        ["Your answers changed my pick. This one fits your bakery much better:"],
         function() { addBestMatchCard(); pinBottom(); }
       );
     }, 250);
@@ -1327,6 +1330,15 @@
     })();
   }
 
+  var BEST_MATCH_DESIGNER = {
+    badge: '99% match',
+    name: 'Lena Fischer',
+    avatarSrc: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=faces&auto=format',
+    role: 'Artisan Brand Designer',
+    company: 'Warm Press Studio',
+    info: [['Specialization','Bakeries & Cafes'],['Projects','60+'],['Starting at','$1,100'],['Style','Handmade & Warm']]
+  };
+
   var DESIGNERS = [
     {
       badge: '97% match',
@@ -1422,7 +1434,7 @@
   }
 
   function addBestMatchCard() {
-    var d = DESIGNERS[0];
+    var d = BEST_MATCH_DESIGNER;
     var wrap = document.createElement('div');
     wrap.className = 'best-match-wrap';
     wrap.style.cssText = 'margin-left: 0; max-width: 100%; animation: fadeUp 0.35s ease both;';
@@ -1478,7 +1490,7 @@
 
       var prefill =
         'Hi ' + firstName + ',\n\n' +
-        'I\'m opening a store soon and I\'d love your help building its brand identity. ' +
+        'I\'m opening a bakery in about a month and I\'d love your help building its brand identity. ' +
         'My customers will mostly be ' + audience + ', and we\'ll be known for ' + specialty + ', ' +
         'so I\'m after a look that feels right for them. ' + startLine + '\n\n' +
         'I\'d love to hear how you work and how long it usually takes. Do you have time for a quick call this week?';
