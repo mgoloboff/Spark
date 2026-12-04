@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spark — Seller · Inbox + Request</title>
+<title>Spark — Seller · New Request</title>
 <style>
   :root {
     --bg-top: #ffffff;
@@ -262,11 +262,12 @@
   .bv { color: var(--text-primary); font-weight: 600; }
   .bq-label { font-size: 12.5px; color: var(--text-muted); margin: 0 0 6px 39px; }
   .buyer-quote {
-    margin-left: 39px; padding: 12px 15px; font-size: 14.5px; line-height: 1.5;
-    color: var(--text-secondary); font-style: italic;
-    background: var(--card-fill); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+    margin-left: 39px; padding: 13px 15px; font-size: 14.5px; line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--card-fill-strong); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border-radius: 16px 16px 16px 6px;
+    white-space: pre-line;
   }
   .hint-row { display: flex; align-items: center; gap: 7px; margin-left: 39px; font-size: 12.5px; color: var(--text-muted); }
 
@@ -325,208 +326,179 @@
 
   .caption { text-align: center; margin-top: 18px; color: #49524d; font-size: 13px; }
   .col { display: flex; flex-direction: column; align-items: center; }
+
+  .ava-photo {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    object-fit: cover; object-position: center top;
+    border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 2px 6px -3px rgba(23,51,40,0.25);
+  }
+  .ava-photo-sm {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    object-fit: cover; object-position: center top;
+    border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 2px 6px -3px rgba(23,51,40,0.25);
+  }
+  .msg-sender-row {
+    display: flex; align-items: center; gap: 8px; margin-left: 0; margin-bottom: 5px;
+  }
+  .msg-sender-name { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+
+  /* ---- Buyer hero + brief grid + message block (non-chat design) ---- */
+  .buyer-hero {
+    display: flex; align-items: center; gap: 13px;
+    background: var(--card-fill-strong); border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: var(--radius-card); padding: 15px;
+  }
+  .buyer-hero-photo {
+    width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
+    object-fit: cover; object-position: center top;
+    border: 2px solid rgba(255,255,255,0.9);
+    box-shadow: 0 3px 10px -4px rgba(23,51,40,0.3);
+  }
+  .buyer-hero-info { flex: 1; min-width: 0; }
+  .buyer-hero-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
+  .buyer-hero-meta { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .brief-cell {
+    background: var(--card-fill); border: 1px solid var(--card-border);
+    box-shadow: 0 2px 6px -3px rgba(23,51,40,0.1);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .brief-cell-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .brief-cell-value { font-size: 13.5px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+  .section-label {
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    letter-spacing: 0.6px; text-transform: uppercase; padding: 0 2px;
+  }
+  .message-block {
+    background: var(--card-fill-strong); border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: var(--radius-card); padding: 15px 16px;
+    font-size: 14px; line-height: 1.65; color: var(--text-primary); white-space: pre-line;
+  }
+  .lexi-note {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: rgba(26,107,40,0.07); border: 1px solid rgba(26,107,40,0.18);
+    border-radius: 13px; padding: 11px 13px;
+    font-size: 13px; line-height: 1.5; color: var(--text-secondary);
+  }
+  .lexi-dot {
+    width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+    background: linear-gradient(145deg, var(--primary), var(--primary-deep));
+    display: flex; align-items: center; justify-content: center;
+  }
 </style>
 </head>
 <body>
 
-<!-- =================== SCREEN A — SELLER INBOX =================== -->
-<div class="col">
-  <div class="phone">
-    <div class="screen">
-      <div class="statusbar">
+<!-- =================== SCREEN B — REQUEST DETAIL =================== -->
+<div class=”col”>
+  <div class=”phone”>
+    <div class=”screen”>
+      <div class=”statusbar”>
         <span>9:41</span>
-        <div class="right">
-          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 11.5l2.3-2.9a3 3 0 00-4.6 0l2.3 2.9zM8.5 4.5c2 0 3.9.8 5.3 2.1l1.3-1.6A10 10 0 008.5 2 10 10 0 001.9 5l1.3 1.6A7.7 7.7 0 018.5 4.5z"/></svg>
-          <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="18" height="8" rx="1.5" fill="currentColor"/><rect x="23.5" y="4" width="1.5" height="4" rx="0.75" fill="currentColor" opacity="0.4"/></svg>
+        <div class=”right”>
+          <svg width=”18” height=”12” viewBox=”0 0 18 12” fill=”currentColor”><rect x=”0” y=”8” width=”3” height=”4” rx=”1”/><rect x=”5” y=”5” width=”3” height=”7” rx=”1”/><rect x=”10” y=”2.5” width=”3” height=”9.5” rx=”1”/><rect x=”15” y=”0” width=”3” height=”12” rx=”1”/></svg>
+          <svg width=”17” height=”12” viewBox=”0 0 17 12” fill=”currentColor”><path d=”M8.5 11.5l2.3-2.9a3 3 0 00-4.6 0l2.3 2.9zM8.5 4.5c2 0 3.9.8 5.3 2.1l1.3-1.6A10 10 0 008.5 2 10 10 0 001.9 5l1.3 1.6A7.7 7.7 0 018.5 4.5z”/></svg>
+          <svg width=”26” height=”12” viewBox=”0 0 26 12” fill=”none”><rect x=”0.5” y=”0.5” width=”22” height=”11” rx=”3” stroke=”currentColor” opacity=”0.4”/><rect x=”2” y=”2” width=”18” height=”8” rx=”1.5” fill=”currentColor”/><rect x=”23.5” y=”4” width=”1.5” height=”4” rx=”0.75” fill=”currentColor” opacity=”0.4”/></svg>
         </div>
       </div>
 
-      <div class="appbar">
-        <div class="appbar-left">
-          <div class="brand">
-            <div class="brand-logo">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.3L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.7L12 2z" fill="#fff"/></svg>
-            </div>
-            <span class="brand-name">Spark</span>
-          </div>
-        </div>
-        <div class="avatar-btn"></div>
-      </div>
-
-      <div class="body">
-        <div class="scroll-fade"></div>
-        <div class="page-title">Inbox</div>
-        <div class="page-sub">Requests Lexi matched to you</div>
-
-        <div class="segment">
-          <span class="seg seg-active">New <span class="seg-count">1</span></span>
-          <span class="seg">Active</span>
-          <span class="seg">Archived</span>
-        </div>
-
-        <!-- New request -->
-        <div class="req-card is-new">
-          <div class="ava buyer">B</div>
-          <div class="req-body">
-            <div class="req-top">
-              <span class="req-title">Brand identity · Bakery</span>
-              <span class="req-time">2m</span>
-            </div>
-            <div class="req-prev">“Opening a bakery — want it to feel real…”</div>
-            <span class="req-tag">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 3l2 5 5 .4-3.8 3.3L16.4 17 12 14 7.6 17l1.2-5.3L5 8.4 10 8l2-5z" fill="currentColor"/></svg>
-              New request · via Lexi
-            </span>
-          </div>
-          <div class="unread-dot"></div>
-        </div>
-
-        <!-- Active -->
-        <div class="req-card">
-          <div class="ava">C</div>
-          <div class="req-body">
-            <div class="req-top">
-              <span class="req-title">Logo refresh · Café</span>
-              <span class="req-time">4h</span>
-            </div>
-            <div class="req-prev">You: Sent the first drafts over 🎨</div>
-          </div>
-        </div>
-
-        <div class="req-card">
-          <div class="ava">M</div>
-          <div class="req-body">
-            <div class="req-top">
-              <span class="req-title">Menu &amp; signage</span>
-              <span class="req-time">1d</span>
-            </div>
-            <div class="req-prev">Could you share the source files?</div>
-          </div>
-        </div>
-
-        <div class="req-card" style="opacity:.6">
-          <div class="ava">G</div>
-          <div class="req-body">
-            <div class="req-top">
-              <span class="req-title">Packaging · Granola</span>
-              <span class="req-time">3d</span>
-            </div>
-            <div class="req-prev">Thanks so much — closing this one out ✦</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tabbar">
-        <div class="tab">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-8 9 8M5 10v9h14v-9"/></svg>
-          Home
-        </div>
-        <div class="tab active">
-          <span class="tab-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H8l-4 3V5z"/></svg></span>
-          Inbox
-        </div>
-        <div class="tab">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
-          Profile
-        </div>
-      </div>
-      <div class="home-indicator"><div class="home-bar"></div></div>
-    </div>
-  </div>
-  <div class="caption">Seller · Inbox — requests Lexi routed in</div>
-</div>
-
-<!-- =================== SCREEN B — REQUEST / MESSAGE =================== -->
-<div class="col">
-  <div class="phone">
-    <div class="screen">
-      <div class="statusbar">
-        <span>9:41</span>
-        <div class="right">
-          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 11.5l2.3-2.9a3 3 0 00-4.6 0l2.3 2.9zM8.5 4.5c2 0 3.9.8 5.3 2.1l1.3-1.6A10 10 0 008.5 2 10 10 0 001.9 5l1.3 1.6A7.7 7.7 0 018.5 4.5z"/></svg>
-          <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="18" height="8" rx="1.5" fill="currentColor"/><rect x="23.5" y="4" width="1.5" height="4" rx="0.75" fill="currentColor" opacity="0.4"/></svg>
-        </div>
-      </div>
-
-      <div class="appbar">
-        <div class="appbar-left">
-          <div class="back-chevron">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <div class=”appbar”>
+        <div class=”appbar-left”>
+          <div class=”back-chevron”>
+            <svg width=”20” height=”20” viewBox=”0 0 24 24” fill=”none” stroke=”currentColor” stroke-width=”2.2” stroke-linecap=”round” stroke-linejoin=”round”><path d=”M15 18l-6-6 6-6”/></svg>
           </div>
           <div>
-            <div class="appbar-title">Brand identity · Bakery</div>
-            <div class="appbar-sub">New request · via Lexi</div>
+            <div class=”appbar-title”>New Request</div>
+            <div class=”appbar-sub”>matched by Lexi · just now</div>
           </div>
         </div>
-        <div class="icon-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        <div class=”icon-btn”>
+          <svg width=”18” height=”18” viewBox=”0 0 24 24” fill=”currentColor”><circle cx=”5” cy=”12” r=”2”/><circle cx=”12” cy=”12” r=”2”/><circle cx=”19” cy=”12” r=”2”/></svg>
         </div>
       </div>
 
-      <div class="body">
-        <div class="scroll-fade"></div>
-        <div class="day-sep">Today · just now</div>
+      <div class=”body” style=”gap:12px”>
 
-        <div class="ai-row">
-          <div class="ai-avatar"><img src="lexi-avatar.png" alt="Lexi"></div>
-          <div class="msg-ai">I matched you with this buyer — they're opening a bakery and want someone who'll <strong>guide a first-timer</strong>. Here's their brief:</div>
-        </div>
-
-        <div class="brief-card">
-          <div class="brief-head">
-            <div class="brief-who">
-              <div class="ava buyer" style="width:40px;height:40px;font-size:15px">B</div>
-              <div>
-                <div class="brief-name">New buyer</div>
-                <div class="brief-meta">First project on Spark</div>
-              </div>
-            </div>
-            <span class="brief-badge">New</span>
+        <div class=”lexi-note”>
+          <div class=”lexi-dot”>
+            <svg width=”13” height=”13” viewBox=”0 0 24 24” fill=”none”><path d=”M12 2l2.4 6.3L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.7L12 2z” fill=”#fff”/></svg>
           </div>
-          <div class="brow"><span class="bl">Category</span><span class="bv">Brand identity</span></div>
-          <div class="brow"><span class="bl">Budget</span><span class="bv">First project</span></div>
-          <div class="brow"><span class="bl">Timeline</span><span class="bv">Within a month</span></div>
-          <div class="brow"><span class="bl">Tone</span><span class="bv">Warm, homey</span></div>
+          Lexi matched Sarah with you based on your brand work for local food businesses.
         </div>
 
-        <div class="bq-label">In the buyer's words</div>
-        <div class="buyer-quote">“I'm opening a bakery and want it to feel real, not generic”</div>
+        <div class=”buyer-hero”>
+          <img class=”buyer-hero-photo” src=”https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=faces&auto=format” alt=”Sarah”>
+          <div class=”buyer-hero-info”>
+            <div class=”buyer-hero-name”>Sarah M.</div>
+            <div class=”buyer-hero-meta”>Bakery owner · First project</div>
+          </div>
+          <span class=”brief-badge”>New</span>
+        </div>
 
-        <div class="hint-row">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div class=”section-label”>Project brief</div>
+        <div class=”brief-grid”>
+          <div class=”brief-cell”>
+            <div class=”brief-cell-label”>Category</div>
+            <div class=”brief-cell-value”>Brand identity</div>
+          </div>
+          <div class=”brief-cell”>
+            <div class=”brief-cell-label”>Audience</div>
+            <div class=”brief-cell-value”>Neighborhood families</div>
+          </div>
+          <div class=”brief-cell”>
+            <div class=”brief-cell-label”>Timeline</div>
+            <div class=”brief-cell-value”>Within a month</div>
+          </div>
+          <div class=”brief-cell”>
+            <div class=”brief-cell-label”>Style</div>
+            <div class=”brief-cell-value”>Warm &amp; homey</div>
+          </div>
+          <div class=”brief-cell”>
+            <div class=”brief-cell-label”>Budget</div>
+            <div class=”brief-cell-value”>Open to discuss</div>
+          </div>
+          <div class=”brief-cell”>
+            <div class=”brief-cell-label”>Industry</div>
+            <div class=”brief-cell-value”>Bakery &amp; coffee</div>
+          </div>
+        </div>
+
+        <div class=”section-label”>Their message</div>
+        <div class=”message-block”>Hi Lena,
+
+I'm opening a bakery in about a month and I'd love your help building its brand identity. My customers will mostly be neighborhood families, and we'll be known for pastries and coffee, so I'm after a look that feels right for them.
+
+I'm ready to get started. What's included in your starting package, and what does the kickoff look like? I'd love to get the first step done this week.</div>
+
+        <div class=”hint-row”>
+          <svg width=”14” height=”14” viewBox=”0 0 24 24” fill=”none” stroke=”currentColor” stroke-width=”1.8”><circle cx=”12” cy=”12” r=”9”/><path d=”M12 7v5l3 2”/></svg>
           Replying within 24h keeps your response rate up
         </div>
+
       </div>
 
-      <div class="footer">
-        <div class="action-row">
-          <span class="act act-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <div class=”footer”>
+        <div style=”display:flex; flex-direction:column; gap:8px; margin-bottom:10px;”>
+          <span class=”act act-primary” style=”justify-content:center;”>
+            <svg width=”16” height=”16” viewBox=”0 0 24 24” fill=”none” stroke=”currentColor” stroke-width=”2.4” stroke-linecap=”round” stroke-linejoin=”round”><path d=”M20 6L9 17l-5-5”/></svg>
             Accept
           </span>
-          <span class="act">Ask a question</span>
-          <span class="act act-muted">Decline</span>
-        </div>
-        <div class="inputbar">
-          <div class="ib-add">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          </div>
-          <div class="ib-placeholder">Reply to the buyer…</div>
-          <div class="ib-mic">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
-          </div>
-          <div class="ib-voice">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h2M9 7v10M14 4v16M19 9v6"/></svg>
+          <div style=”display:flex; gap:8px;”>
+            <span class=”act” style=”flex:1; justify-content:center;”>Ask a question</span>
+            <span class=”act act-muted” style=”flex:0.65; justify-content:center;”>Pass</span>
           </div>
         </div>
-        <div class="disclaimer">Lexi drafted this brief from the buyer's chat. You're in control of what happens next.</div>
+        <div class=”disclaimer”>Lexi built this brief from Sarah's conversation. You're in full control of what happens next.</div>
       </div>
-      <div class="home-indicator"><div class="home-bar"></div></div>
+      <div class=”home-indicator”><div class=”home-bar”></div></div>
     </div>
   </div>
-  <div class="caption">Seller · Request — the incoming message</div>
+  <div class=”caption”>Seller · Request — AI brief + buyer context</div>
 </div>
 
 </body>
