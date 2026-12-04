@@ -233,37 +233,27 @@
   </div>
   <div class="tools-row" style="margin-top:-16px;">
     <span class="tool-name">Figma Make</span>
-    <span class="tool-use">Built the full deck and prototype screens. Connected to Claude via MCP — research findings, copy, and decisions were piped directly from Claude into Figma without manual copy-paste.</span>
+    <span class="tool-use">Built the full deck and prototype screens. Connected to Claude via MCP — research findings, copy, and decisions flowed directly from Claude into Figma as the work progressed.</span>
   </div>
 
   <hr>
 
-  <div class="section-label" style="margin-bottom:16px;">Three interactions that mattered</div>
+  <div class="section-label" style="margin-bottom:16px;">Two interactions that mattered</div>
   <div class="interactions">
 
     <div class="interaction">
       <span class="int-num">1</span>
       <div>
-        <div class="int-title">The competitive gap</div>
-        <div class="int-body">I asked Claude to map how five platforms handle the "fuzzy need" moment: Mira, Thumbtack, ClutchAI, ChatGPT Shopping, Fiverr. One pattern surfaced that I hadn't articulated: no platform asks the buyer questions about their business before surfacing results. Every competitor assumes you know what to search for. That gap became the design bet.</div>
+        <div class="int-title">Storing everything in a project folder from day one</div>
+        <div class="int-body">The most important decision was saving all research, decisions, and context into a Claude Code project folder from the start. Every user insight, competitive finding, and design decision lived there. That made it possible to build on the same foundation across every session — nothing had to be re-explained, and nothing got lost between conversations.</div>
       </div>
     </div>
 
     <div class="interaction">
       <span class="int-num">2</span>
       <div>
-        <div class="int-title">Collapsing the architecture</div>
-        <div class="int-body">Early wireframes had separate screens for conversation, results, and brief. I described the flow and asked what felt redundant. The answer: showing the brief on a new screen breaks the feeling of a single conversation. That pushed me to collapse everything into one inline chat thread — carousel, brief card, confirmation, all in conversation. It changed the prototype fundamentally.</div>
-      </div>
-    </div>
-
-    <div class="interaction">
-      <span class="int-num">3</span>
-      <div>
-        <div class="int-title">Finding Lexi's voice</div>
-        <div class="int-body">I gave Claude a rough brief — friendly, not corporate, doesn't make you feel stupid — and asked for five opening messages. Four felt like customer service chatbots. One hit:
-        <div class="int-quote">"What are you working on?" — no instructions, no framing, just an open door.</div>
-        I kept it. I also rejected Claude's scope prompt ("What services are you considering?") and replaced it with the bakery-specific checklist framing. That version came from me.</div>
+        <div class="int-title">The prompt that made everything one conversation</div>
+        <div class="int-body">The design intent was a single continuous conversation — not screens, not steps. Getting the prototype to feel that way required one specific prompt that reframed all the scattered fragments into a single running thread. Everything that came before felt like a flow with a gap in it. After that prompt, it felt like one thing.</div>
       </div>
     </div>
 
@@ -275,20 +265,16 @@
     <div class="verdict-block kept">
       <div class="verdict-label">Kept</div>
       <div class="verdict-items">
-        <div class="verdict-item">The competitive gap finding</div>
-        <div class="verdict-item">Gen UI architecture (single inline thread)</div>
-        <div class="verdict-item">"What are you working on?" as the opener</div>
-        <div class="verdict-item">Trust builder pattern and reasoning framing</div>
-        <div class="verdict-item">All prototype production code</div>
+        <div class="verdict-item">The core concept of a conversational app — built together, based on many references</div>
+        <div class="verdict-item">The prototype architecture: one continuous inline thread</div>
+        <div class="verdict-item">All production code</div>
       </div>
     </div>
     <div class="verdict-block rejected">
       <div class="verdict-label">Rejected</div>
       <div class="verdict-items">
-        <div class="verdict-item">"Send Brief" on the preview carousel — too early, short-circuits the qualifying conversation</div>
-        <div class="verdict-item">Generic starter chips ("I'm opening a new business") in favor of specific ones</div>
-        <div class="verdict-item">Four of five voice drafts</div>
-        <div class="verdict-item">The scope question ("What services are you considering?") — replaced with a checklist</div>
+        <div class="verdict-item">Almost all of its voice and tone — it defaulted to bot-like responses: fast, correct, inhuman</div>
+        <div class="verdict-item">Every phrasing that answered the question instead of continuing the conversation</div>
       </div>
     </div>
   </div>
@@ -296,8 +282,8 @@
   <div class="no-trust">
     <div class="section-label">What I would not trust AI with</div>
     <div class="no-trust-items">
-      <div class="no-trust-item"><strong>The core bet.</strong> That Fiverr needs conversational onboarding, not search augmentation. That required reading Fiverr's business model, understanding why repeat buyers (75% of traffic) don't need this, and deciding that first-timers are the underserved cohort worth designing for. AI gave me research inputs. The bet is mine.</div>
-      <div class="no-trust-item"><strong>Shira.</strong> The details that make her feel real — the month deadline, the "I don't want to feel stupid" undertone, the neighbor-families framing — came from empathy work, not synthesis. AI would have given me a generalized persona. That's not the same thing.</div>
+      <div class="no-trust-item"><strong>Feature decisions.</strong> Having enough research context does not mean AI knows which features belong in the product. No matter how much is in the project folder, it still gets this wrong — and those mistakes compound fast. The judgment of what goes in and what stays out is mine.</div>
+      <div class="no-trust-item"><strong>That said:</strong> working together — not delegating — produced results neither of us would have reached alone. The gap between AI doing the work and AI as a thinking partner is the whole difference.</div>
     </div>
   </div>
 
