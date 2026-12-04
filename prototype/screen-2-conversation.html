@@ -1056,10 +1056,7 @@
     wrapper.style.opacity = '0';
     setTimeout(function() {
       wrapper.remove();
-      var userMsg = items.map(function(s) {
-        var found = SCOPE_ITEMS.find(function(x) { return x.label === s; });
-        return found ? found.icon + ' ' + s : s;
-      }).join('  ');
+      var userMsg = items.join(', ');
       addUser(userMsg);
 
       playAI(
