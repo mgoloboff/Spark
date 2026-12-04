@@ -933,27 +933,51 @@
       var chip = document.createElement('div');
       chip.className = 'chip';
       chip.textContent = label;
-      chip.style.cursor = 'default';
-      chip.style.pointerEvents = 'none';
+      if (label === 'Opening a business') {
+        chip.addEventListener('click', function() {
+          grp.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          grp.style.opacity = '0';
+          grp.style.transform = 'translateY(6px)';
+          setTimeout(function() {
+            grp.remove();
+            addUser('Opening a business');
+            playAI(
+              ['Nice! What kind of business are you opening? Give me the type and roughly when you\'re planning to launch - that\'s all I need to get started.'],
+              function() { startTyping(); pinBottom(); }
+            );
+          }, 250);
+        });
+      } else {
+        chip.style.cursor = 'default';
+        chip.style.pointerEvents = 'none';
+      }
       grp.appendChild(chip);
     });
     thread.appendChild(grp);
     pinBottom();
   })();
 
+  function showBakeryContent() {
+    playAI(
+      ['A bakery in a month - love it! 🥐 Here\'s everything founders usually need before opening day. Check off what\'s still on your list:'],
+      function() { createScopeChips(); pinBottom(); }
+    );
+  }
+
   function startConversation(text) {
     var starterGrp = document.getElementById('starter-chips');
-    if (!starterGrp) return;
+    if (!starterGrp) {
+      addUser(text);
+      showBakeryContent();
+      return;
+    }
     starterGrp.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
     starterGrp.style.opacity = '0';
     starterGrp.style.transform = 'translateY(6px)';
     setTimeout(function() {
       starterGrp.remove();
       addUser(text);
-      playAI(
-        ['A bakery in a month - love it! 🥐 Here\'s everything founders usually need before opening day. Check off what\'s still on your list:'],
-        function() { createScopeChips(); pinBottom(); }
-      );
+      showBakeryContent();
     }, 250);
   }
 
@@ -961,14 +985,14 @@
   var selectedScope = [];
 
   var SCOPE_ITEMS = [
-    { icon: '🎨', label: 'Logo & branding' },
-    { icon: '📋', label: 'Menu design' },
-    { icon: '🌐', label: 'Website' },
-    { icon: '📸', label: 'Food photography' },
-    { icon: '📦', label: 'Packaging' },
-    { icon: '📱', label: 'Social media' },
-    { icon: '🪧', label: 'Signage' },
-    { icon: '📢', label: 'Marketing materials' },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>', label: 'Logo & branding' },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>', label: 'Menu design' },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>', label: 'Website' },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>', label: 'Food photography' },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>', label: 'Packaging' },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>', label: 'Social media' },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>', label: 'Signage' },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>', label: 'Marketing materials' },
   ];
 
   function createScopeChips() {
