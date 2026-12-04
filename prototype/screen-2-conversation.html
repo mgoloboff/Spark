@@ -1043,6 +1043,8 @@
     var primary = items[0];
     var label = items.join(', ');
     collectedData.scope = label;
+    collectedData.scopeItems = items;
+    collectedData.primaryScope = primary;
 
     wrapper.style.transition = 'opacity 0.25s ease';
     wrapper.style.opacity = '0';
@@ -1533,15 +1535,29 @@
             ' Message sent to ' + firstName + ' - replies within 24h';
           thread.appendChild(ck);
           pinBottom();
-          playAI(
-            [
+          var remainingScope = (collectedData.scopeItems || []).filter(function(s) {
+            return s !== collectedData.primaryScope;
+          });
+          var upsellParts;
+          var nextScopeItem = remainingScope.length > 0 ? remainingScope[0] : null;
+          if (nextScopeItem) {
+            var nextObj = SCOPE_ITEMS.find(function(x) { return x.label === nextScopeItem; });
+            var nextLabel = nextObj
+              ? '<strong>' + nextObj.icon + ' ' + nextScopeItem + '</strong>'
+              : '<strong>' + nextScopeItem + '</strong>';
+            upsellParts = [
+              'Done! Your message is with <strong>' + firstName + '</strong>.',
+              'You also marked ' + nextLabel + ' in your list. Should I find someone for that now?'
+            ];
+          } else {
+            upsellParts = [
               'Done! Your message is with <strong>' + firstName + '</strong>.',
               '90% of people opening a food business also need a <strong>social media kit</strong> at launch.',
               'Covers, story templates, palette - most designers here bundle it with branding.',
               'Want me to find someone for that too?'
-            ],
-            function() { addUpsellChips(); pinBottom(); }
-          );
+            ];
+          }
+          playAI(upsellParts, function() { addUpsellChips(nextScopeItem); pinBottom(); });
         }, 220);
       });
     }, 320);
@@ -1588,7 +1604,7 @@
     pinBottom();
   }
 
-  function addUpsellChips() {
+  function addUpsellChips(nextScopeItem) {
     var upsellDone = false;
     var grp = document.createElement('div');
     grp.className = 'chip-group';
@@ -1606,11 +1622,17 @@
         setTimeout(function() {
           grp.remove();
           addUser(label);
-          playAI(
-            label === 'Yes, find someone'
-              ? ['On it -', 'I\'ll look for someone who specializes in social media kits for food brands.']
-              : ['Got it.', 'You\'re all set - good luck with the bakery! 🥐']
-          );
+          if (label === 'Yes, find someone') {
+            if (nextScopeItem) {
+              var nextObj = SCOPE_ITEMS.find(function(x) { return x.label === nextScopeItem; });
+              var itemName = nextObj ? nextObj.icon + ' ' + nextScopeItem : nextScopeItem;
+              playAI(['On it -', 'I\'ll find you someone who specializes in ' + itemName + ' for food businesses.']);
+            } else {
+              playAI(['On it -', 'I\'ll look for someone who specializes in social media kits for food brands.']);
+            }
+          } else {
+            playAI(['Got it.', 'You\'re all set - good luck with the bakery! 🥐']);
+          }
         }, 200);
       });
       grp.appendChild(chip);
