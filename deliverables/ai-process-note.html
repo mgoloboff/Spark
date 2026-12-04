@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Process Note — Spark</title>
+<style>
+  :root {
+    --bg: #f1efe8;
+    --surface: #ffffff;
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-muted: #888780;
+    --text-accent: #185fa5;
+    --border: rgba(0,0,0,0.1);
+    --border-strong: rgba(0,0,0,0.16);
+    --tag-bg: #ededea;
+    --kept-bg: #eaf3de;
+    --kept-text: #3b6d11;
+    --rejected-bg: #fff3e0;
+    --rejected-text: #7a4800;
+    --warn-bg: #fdf5e4;
+    --warn-text: #5a4200;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 760px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 48px 52px;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-strong);
+    margin-bottom: 32px;
+  }
+  .page-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .page-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  /* Tools row */
+  .tools-row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .tool-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .tool-use {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Divider */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* Interactions */
+  .interactions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .interaction {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 0 14px;
+  }
+  .int-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+  .int-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .int-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  .int-quote {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text-accent);
+    margin-top: 6px;
+    padding-left: 10px;
+    border-left: 2px solid #b5d4f4;
+    line-height: 1.5;
+  }
+
+  /* Two-col grid */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .verdict-block {
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .verdict-block.kept {
+    background: var(--kept-bg);
+  }
+  .verdict-block.rejected {
+    background: var(--rejected-bg);
+  }
+  .verdict-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .kept .verdict-label { color: var(--kept-text); }
+  .rejected .verdict-label { color: var(--rejected-text); }
+
+  .verdict-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .verdict-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding-left: 12px;
+    position: relative;
+  }
+  .verdict-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.4;
+  }
+
+  /* Would not trust */
+  .no-trust {
+    background: var(--warn-bg);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .no-trust .section-label {
+    color: var(--warn-text);
+    margin-bottom: 12px;
+  }
+  .no-trust-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .no-trust-item {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .no-trust-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="page-header">
+    <span class="page-title">AI Process Note</span>
+    <span class="page-meta">Matias Goloboff · Spark · December 2026</span>
+  </div>
+
+  <div class="section-label">Tools used</div>
+  <div class="tools-row">
+    <span class="tool-name">Claude (Anthropic)</span>
+    <span class="tool-use">Research synthesis, competitive analysis, UX copy, prototype code (HTML/CSS/JS), iteration throughout.</span>
+  </div>
+
+  <hr>
+
+  <div class="section-label" style="margin-bottom:16px;">Three interactions that mattered</div>
+  <div class="interactions">
+
+    <div class="interaction">
+      <span class="int-num">1</span>
+      <div>
+        <div class="int-title">The competitive gap</div>
+        <div class="int-body">I asked Claude to map how five platforms handle the "fuzzy need" moment: Mira, Thumbtack, ClutchAI, ChatGPT Shopping, Fiverr. One pattern surfaced that I hadn't articulated: no platform asks the buyer questions about their business before surfacing results. Every competitor assumes you know what to search for. That gap became the design bet.</div>
+      </div>
+    </div>
+
+    <div class="interaction">
+      <span class="int-num">2</span>
+      <div>
+        <div class="int-title">Collapsing the architecture</div>
+        <div class="int-body">Early wireframes had separate screens for conversation, results, and brief. I described the flow and asked what felt redundant. The answer: showing the brief on a new screen breaks the feeling of a single conversation. That pushed me to collapse everything into one inline chat thread — carousel, brief card, confirmation, all in conversation. It changed the prototype fundamentally.</div>
+      </div>
+    </div>
+
+    <div class="interaction">
+      <span class="int-num">3</span>
+      <div>
+        <div class="int-title">Finding Lexi's voice</div>
+        <div class="int-body">I gave Claude a rough brief — friendly, not corporate, doesn't make you feel stupid — and asked for five opening messages. Four felt like customer service chatbots. One hit:
+        <div class="int-quote">"What are you working on?" — no instructions, no framing, just an open door.</div>
+        I kept it. I also rejected Claude's scope prompt ("What services are you considering?") and replaced it with the bakery-specific checklist framing. That version came from me.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <div class="two-col">
+    <div class="verdict-block kept">
+      <div class="verdict-label">Kept</div>
+      <div class="verdict-items">
+        <div class="verdict-item">The competitive gap finding</div>
+        <div class="verdict-item">Gen UI architecture (single inline thread)</div>
+        <div class="verdict-item">"What are you working on?" as the opener</div>
+        <div class="verdict-item">Trust builder pattern and reasoning framing</div>
+        <div class="verdict-item">All prototype production code</div>
+      </div>
+    </div>
+    <div class="verdict-block rejected">
+      <div class="verdict-label">Rejected</div>
+      <div class="verdict-items">
+        <div class="verdict-item">"Send Brief" on the preview carousel — too early, short-circuits the qualifying conversation</div>
+        <div class="verdict-item">Generic starter chips ("I'm opening a new business") in favor of specific ones</div>
+        <div class="verdict-item">Four of five voice drafts</div>
+        <div class="verdict-item">The scope question ("What services are you considering?") — replaced with a checklist</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-trust">
+    <div class="section-label">What I would not trust AI with</div>
+    <div class="no-trust-items">
+      <div class="no-trust-item"><strong>The core bet.</strong> That Fiverr needs conversational onboarding, not search augmentation. That required reading Fiverr's business model, understanding why repeat buyers (75% of traffic) don't need this, and deciding that first-timers are the underserved cohort worth designing for. AI gave me research inputs. The bet is mine.</div>
+      <div class="no-trust-item"><strong>Shira.</strong> The details that make her feel real — the month deadline, the "I don't want to feel stupid" undertone, the neighbor-families framing — came from empathy work, not synthesis. AI would have given me a generalized persona. That's not the same thing.</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
