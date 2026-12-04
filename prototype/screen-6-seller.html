@@ -36,10 +36,11 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  button { -webkit-appearance: none; appearance: none; }
 
   body {
-    font-family: var(--font-body);
-    background: #ebf0ea;
+    font-family: var(--font-ui);
+    background: #e7eaeb;
     height: 100vh;
     overflow: hidden;
     display: flex;
@@ -92,14 +93,14 @@
     border-radius: 42px;
     overflow: hidden;
     background:
-      radial-gradient(120% 55% at 50% 0%, rgba(255,255,255,0.9) 0%, transparent 60%),
+      radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,0.9) 0%, transparent 60%),
       linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bottom) 100%);
     display: flex;
     flex-direction: column;
     animation: chatFadeIn 0.25s ease both;
   }
 
-  /* ---------- Status bar + Dynamic Island ---------- */
+  /* ---------- Status bar ---------- */
   .statusbar {
     height: 59px;
     display: flex;
@@ -123,7 +124,7 @@
   .statusbar .right { display: flex; align-items: center; gap: 7px; }
   .statusbar svg { display: block; }
 
-  /* ---------- App header ---------- */
+  /* ---------- App bar ---------- */
   .appbar {
     display: flex;
     align-items: center;
@@ -135,14 +136,11 @@
     z-index: 3;
   }
   .appbar-left { display: flex; align-items: center; gap: 10px; }
-  .brand { display: flex; align-items: center; gap: 9px; }
-  .brand-logo {
-    width: 28px; height: 28px; border-radius: 8px;
-    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
+  .back-chevron {
+    width: 34px; height: 34px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 3px 8px -3px rgba(20, 35, 25, 0.35);
+    color: var(--text-primary);
   }
-  .brand-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--text-primary); letter-spacing: -0.2px; }
   .icon-btn {
     width: 34px; height: 34px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -150,209 +148,34 @@
     box-shadow: var(--card-shadow); color: var(--text-secondary);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   }
-  .avatar-btn {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: #e8ece9 url('user-avatar.webp') center/cover no-repeat;
-    border: 1px solid rgba(255,255,255,0.8);
-    box-shadow: var(--card-shadow);
-  }
-  .back-chevron {
-    width: 34px; height: 34px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--text-primary);
-  }
   .appbar-title { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text-primary); line-height: 1.15; letter-spacing: -0.2px; }
   .appbar-sub { font-size: 12px; color: var(--primary); font-weight: 500; }
 
-  /* ---------- Body scroll ---------- */
+  /* ---------- Body ---------- */
   .body {
     flex: 1; overflow-y: auto;
     padding: 14px 20px 8px;
-    display: flex; flex-direction: column; gap: 14px;
+    display: flex; flex-direction: column; gap: 12px;
     position: relative;
   }
   .body::-webkit-scrollbar { display: none; }
 
-  .page-title { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -0.6px; color: var(--text-primary); padding: 2px 2px 0; }
-  .page-sub { font-size: 13.5px; color: var(--text-muted); padding: 0 2px; margin-top: -8px; }
-
-  /* Segment control */
-  .segment { display: flex; gap: 8px; margin-top: 2px; }
-  .seg {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--card-fill); border: 1px solid var(--card-border);
-    box-shadow: var(--card-shadow);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-radius: 999px; padding: 7px 15px;
-    font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  /* ---------- Spark AI note ---------- */
+  .spark-note {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: rgba(26,107,40,0.07); border: 1px solid rgba(26,107,40,0.18);
+    border-radius: 13px; padding: 11px 13px;
+    font-size: 13px; line-height: 1.5; color: var(--text-secondary);
   }
-  .seg-active {
-    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
-    border-color: transparent; color: #fff;
-    box-shadow: 0 6px 16px -8px rgba(20,35,25,0.5);
-  }
-  .seg-count { background: rgba(255,255,255,0.25); border-radius: 999px; padding: 0 7px; font-size: 12px; font-weight: 600; }
-
-  /* Request / conversation card in inbox */
-  .req-card {
-    display: flex; gap: 13px; align-items: flex-start;
-    background: var(--card-fill-strong); border: 1px solid var(--card-border);
-    box-shadow: var(--card-shadow);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-radius: var(--radius-card); padding: 14px 15px;
-    position: relative;
-  }
-  .req-card.is-new { border: 1px solid rgba(26,107,40,0.35); box-shadow: 0 8px 22px -12px rgba(26,107,40,0.4); }
-  .ava {
-    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  .spark-dot {
+    width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; margin-top: 1px;
+    background: linear-gradient(145deg, var(--primary), var(--primary-deep));
     display: flex; align-items: center; justify-content: center;
-    font-weight: 600; font-size: 16px; color: #fff;
-    background: linear-gradient(150deg, #4e5f52, #2b352e);
-    border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 2px 6px -3px rgba(23,51,40,0.25);
   }
-  .ava.buyer { background: linear-gradient(150deg, #6e5640, #40301f); }
-  .req-body { flex: 1; min-width: 0; }
-  .req-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .req-title { font-size: 15.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .req-time { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
-  .req-prev { font-size: 14px; color: var(--text-secondary); line-height: 1.4; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .req-tag {
-    display: inline-flex; align-items: center; gap: 5px; margin-top: 9px;
-    font-size: 12px; font-weight: 600; color: var(--primary);
-    background: var(--primary-light); border-radius: 999px; padding: 3px 10px;
-  }
-  .unread-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 6px; }
+  .spark-note-body { display: flex; flex-direction: column; gap: 7px; }
+  .spark-note-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
 
-  /* Bottom tab bar */
-  .tabbar {
-    flex-shrink: 0; margin: 0 16px 0; padding: 10px 8px;
-    display: flex; justify-content: space-around; align-items: center;
-    background: var(--card-fill-strong); border: 1px solid var(--card-border);
-    box-shadow: 0 8px 24px -12px rgba(23, 51, 40, 0.28);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-radius: 26px;
-  }
-  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-muted); font-size: 11px; font-weight: 500; }
-  .tab.active { color: var(--primary); }
-  .tab-badge { position: relative; }
-  .tab-badge::after { content: ''; position: absolute; top: -2px; right: -5px; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); border: 1.5px solid #f4fbfb; }
-
-  /* ---------- Thread (request detail) ---------- */
-  .scroll-fade {
-    position: absolute; top: 0; left: 0; right: 0; height: 20px;
-    background: linear-gradient(to bottom, rgba(242,249,249,0.95), transparent);
-    pointer-events: none; z-index: 2;
-  }
-  .day-sep {
-    align-self: center; font-size: 12px; color: var(--text-muted);
-    background: rgba(255,255,255,0.55); border-radius: 999px; padding: 4px 12px;
-  }
-  .ai-row { display: flex; align-items: flex-end; gap: 9px; max-width: 92%; }
-  .ai-avatar { display: none; }
-  .msg-ai {
-    font-size: 15.5px; line-height: 1.5; color: var(--text-primary);
-  }
-  .msg-ai strong { font-weight: 600; color: var(--primary); }
-
-  /* Brief card inside thread */
-  .brief-card {
-    background: var(--card-fill-strong); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-radius: var(--radius-card); padding: 15px; margin-left: 39px;
-  }
-  .brief-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .brief-who { display: flex; align-items: center; gap: 10px; }
-  .brief-name { font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
-  .brief-meta { font-size: 12.5px; color: var(--text-muted); }
-  .brief-badge { font-size: 11px; font-weight: 600; color: var(--primary); border: 1px solid rgba(26,107,40,0.35); border-radius: 7px; padding: 1px 7px; line-height: 1.3; }
-  .brow { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; border-bottom: 1px solid rgba(38,48,43,0.08); }
-  .brow:last-of-type { border-bottom: none; }
-  .bl { color: var(--text-muted); }
-  .bv { color: var(--text-primary); font-weight: 600; }
-  .bq-label { font-size: 12.5px; color: var(--text-muted); margin: 0 0 6px 39px; }
-  .buyer-quote {
-    margin-left: 39px; padding: 13px 15px; font-size: 14.5px; line-height: 1.6;
-    color: var(--text-primary);
-    background: var(--card-fill-strong); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-radius: 16px 16px 16px 6px;
-    white-space: pre-line;
-  }
-  .hint-row { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-muted); }
-
-  /* Action chips */
-  .chip-group { display: flex; flex-wrap: wrap; gap: 9px; margin-left: 39px; margin-top: 2px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: var(--card-fill); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-radius: 999px; padding: 11px 18px;
-    font-size: 14.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap;
-  }
-  .chip svg { color: var(--primary); flex-shrink: 0; }
-  .chip-primary {
-    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
-    border-color: transparent; color: #fff; box-shadow: 0 6px 16px -8px rgba(20,35,25,0.5);
-  }
-  .chip-primary svg { color: #fff; }
-  .chip-muted { background: transparent; border: 1px dashed rgba(38,48,43,0.28); box-shadow: none; color: var(--text-muted); }
-
-  /* ---------- Footer / input ---------- */
-  .footer { flex-shrink: 0; padding: 8px 16px 0; position: relative; z-index: 3; }
-  .action-row { display: flex; gap: 8px; margin-bottom: 10px; }
-  .act {
-    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
-    padding: 13px 8px; border-radius: 16px; font-size: 14px; font-weight: 600; white-space: nowrap;
-    font-family: var(--font-body);
-    background: var(--card-fill); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--text-primary);
-  }
-  .act svg { color: var(--primary); flex-shrink: 0; }
-  .act-primary {
-    flex: 1.25; background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
-    border-color: transparent; color: #fff; box-shadow: 0 6px 16px -8px rgba(20,35,25,0.5);
-  }
-  .act-primary svg { color: #fff; }
-  .act-muted { flex: 0.8; background: transparent; border: 1px dashed rgba(38,48,43,0.28); box-shadow: none; color: var(--text-muted); }
-  .inputbar {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--card-fill-strong); border: 1px solid var(--card-border);
-    box-shadow: 0 8px 24px -12px rgba(23, 51, 40, 0.28);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    padding: 7px 7px 7px 14px; border-radius: 26px;
-  }
-  .ib-add, .ib-mic { width: 26px; height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
-  .ib-placeholder { flex: 1; font-size: 15.5px; color: var(--text-muted); }
-  .ib-voice {
-    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
-    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
-    display: flex; align-items: center; justify-content: center; color: #fff;
-    box-shadow: 0 4px 10px -3px rgba(20, 35, 25, 0.35);
-  }
-  .disclaimer { text-align: center; font-size: 11.5px; color: var(--text-muted); padding: 11px 24px 10px; line-height: 1.4; }
-
-  .home-indicator { height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-  .home-bar { width: 134px; height: 5px; border-radius: 3px; background: rgba(38,48,43,0.28); }
-
-  .caption { text-align: center; margin-top: 18px; color: #49524d; font-size: 13px; }
-  .col { display: flex; flex-direction: column; align-items: center; }
-
-  .ava-photo {
-    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
-    object-fit: cover; object-position: center top;
-    border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 2px 6px -3px rgba(23,51,40,0.25);
-  }
-  .ava-photo-sm {
-    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-    object-fit: cover; object-position: center top;
-    border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 2px 6px -3px rgba(23,51,40,0.25);
-  }
-  .msg-sender-row {
-    display: flex; align-items: center; gap: 8px; margin-left: 0; margin-bottom: 5px;
-  }
-  .msg-sender-name { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
-
-  /* ---- Buyer hero + brief grid + message block (non-chat design) ---- */
+  /* ---------- Buyer hero ---------- */
   .buyer-hero {
     display: flex; align-items: center; gap: 13px;
     background: var(--card-fill-strong); border: 1px solid var(--card-border);
@@ -369,6 +192,8 @@
   .buyer-hero-info { flex: 1; min-width: 0; }
   .buyer-hero-name { font-family: var(--font-name); font-size: 17px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
   .buyer-hero-meta { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ---------- Brief grid ---------- */
   .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .brief-cell {
     background: var(--card-fill); border: 1px solid var(--card-border);
@@ -378,41 +203,59 @@
   }
   .brief-cell-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
   .brief-cell-value { font-size: 13.5px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+
+  /* ---------- Section label ---------- */
   .section-label {
     font-size: 11.5px; font-weight: 700; color: var(--text-muted);
     letter-spacing: 0.03em; text-transform: uppercase; padding: 0 2px;
   }
+
+  /* ---------- Message block ---------- */
   .message-block {
     background: var(--card-fill-strong); border: 1px solid var(--card-border);
     box-shadow: var(--card-shadow);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border-radius: var(--radius-card); padding: 15px 16px;
-    font-size: 14px; line-height: 1.65; color: var(--text-primary); white-space: pre-line;
+    font-size: 15.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-line;
   }
-  .spark-note {
-    display: flex; align-items: flex-start; gap: 10px;
-    background: rgba(26,107,40,0.07); border: 1px solid rgba(26,107,40,0.18);
-    border-radius: 13px; padding: 11px 13px;
-    font-size: 13px; line-height: 1.5; color: var(--text-secondary);
+
+  /* ---------- Footer ---------- */
+  .footer { flex-shrink: 0; padding: 8px 16px 0; position: relative; z-index: 3; }
+  .hint-row { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .act-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .act-row { display: flex; gap: 8px; }
+  .act {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 13px 20px; border-radius: 14px; font-size: 14px; font-weight: 600;
+    font-family: var(--font-body);
+    background: var(--card-fill); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--text-primary);
+    cursor: pointer;
   }
-  .spark-dot {
-    width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
-    background: linear-gradient(145deg, var(--primary), var(--primary-deep));
-    display: flex; align-items: center; justify-content: center;
+  .act svg { color: var(--primary); flex-shrink: 0; }
+  .act-primary {
+    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-deep) 100%);
+    border-color: transparent; color: #fff; box-shadow: 0 6px 16px -8px rgba(20,35,25,0.5);
   }
-  .spark-insight {
-    background: rgba(26,107,40,0.06); border: 1px solid rgba(26,107,40,0.15);
-    border-radius: 13px; padding: 14px 15px;
-    font-size: 14px; line-height: 1.65; color: var(--text-secondary);
-  }
+  .act-primary svg { color: #fff; }
+  .act-muted { flex: 0.65; background: transparent; border: 1px dashed rgba(38,48,43,0.28); box-shadow: none; color: var(--text-muted); }
+  .disclaimer { text-align: center; font-size: 11.5px; color: var(--text-muted); padding: 11px 24px 10px; line-height: 1.4; }
+
+  /* ---------- Home indicator ---------- */
+  .home-indicator { height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .home-bar { width: 134px; height: 5px; border-radius: 3px; background: rgba(38,48,43,0.28); }
+
+  /* ---------- Prototype wrapper ---------- */
+  .col { display: flex; flex-direction: column; align-items: center; }
+  .caption { text-align: center; margin-top: 18px; color: #49524d; font-size: 13px; }
 </style>
 </head>
 <body>
 
-<!-- =================== SCREEN B — REQUEST DETAIL =================== -->
 <div class="col">
   <div class="phone">
     <div class="screen">
+
       <div class="statusbar">
         <span>9:41</span>
         <div class="right">
@@ -437,13 +280,16 @@
         </div>
       </div>
 
-      <div class="body" style="gap:12px">
+      <div class="body">
 
         <div class="spark-note">
           <div class="spark-dot">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.3L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.7L12 2z" fill="#fff"/></svg>
           </div>
-          Spark matched Sarah with you based on your brand work for local food businesses.
+          <div class="spark-note-body">
+            <div>Spark matched Sarah with you based on your brand work for local food businesses.</div>
+            <div class="spark-note-sub">Her customers are neighborhood families — they respond to warmth. Think hand-drawn details, earthy tones, type that feels crafted. A brand that belongs in the neighborhood will carry more weight here than one that just looks polished.</div>
+          </div>
         </div>
 
         <div class="buyer-hero">
@@ -452,7 +298,6 @@
             <div class="buyer-hero-name">Sarah M.</div>
             <div class="buyer-hero-meta">Bakery owner · First project</div>
           </div>
-          <span class="brief-badge">New</span>
         </div>
 
         <div class="section-label">Project brief</div>
@@ -475,14 +320,6 @@
           </div>
         </div>
 
-        <div class="section-label" style="color:var(--primary);display:flex;align-items:center;gap:5px;">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.3L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.7L12 2z"/></svg>
-          Spark insight
-        </div>
-        <div class="spark-insight">
-          Sarah's customers are neighborhood families who discover places on foot and return by habit. They'll respond to warmth - think hand-drawn details, earthy or cream tones, and type that feels crafted rather than corporate. A brand that looks like it belongs in the neighborhood will carry more weight here than one that just looks polished.
-        </div>
-
         <div class="section-label">Their message</div>
         <div class="message-block">Hi Lena,
 
@@ -490,30 +327,30 @@ I'm opening a bakery in about a month and I'd love your help building its brand 
 
 I'm ready to get started. What's included in your starting package, and what does the kickoff look like? I'd love to get the first step done this week.</div>
 
+      </div>
+
+      <div class="footer">
         <div class="hint-row">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           Replying within 24h keeps your response rate up
         </div>
-
-      </div>
-
-      <div class="footer">
-        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
-          <span class="act act-primary" style="justify-content:center;">
+        <div class="act-group">
+          <button class="act act-primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
             Accept
-          </span>
-          <div style="display:flex; gap:8px;">
-            <span class="act" style="flex:1; justify-content:center;">Ask a question</span>
-            <span class="act act-muted" style="flex:0.65; justify-content:center;">Pass</span>
+          </button>
+          <div class="act-row">
+            <button class="act">Ask a question</button>
+            <button class="act act-muted">Pass</button>
           </div>
         </div>
         <div class="disclaimer">Spark built this brief from Sarah's conversation. You're in full control of what happens next.</div>
       </div>
+
       <div class="home-indicator"><div class="home-bar"></div></div>
     </div>
   </div>
-  <div class="caption">Seller · Request — AI brief + buyer context</div>
+  <div class="caption">Seller · Request - AI brief + buyer context</div>
 </div>
 
 <script>
