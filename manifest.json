@@ -1,0 +1,8 @@
+{
+  "name": "Spark",
+  "short_name": "Spark",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a6b28"
+}
