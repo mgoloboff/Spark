@@ -1063,7 +1063,13 @@
           addPreviewCarousel(function() {
             playAI(
               [‘Before I decide who fits you best - let me get to know your bakery a little better.’],
-              function() { createClarifyingPanel(); }
+              function() {
+                createClarifyingPanel();
+                setTimeout(function() {
+                  var panel = thread.querySelector('.clarify-panel');
+                  if (panel) thread.scrollTop = panel.offsetTop - thread.clientHeight + 72;
+                }, 50);
+              }
             );
           });
         }
