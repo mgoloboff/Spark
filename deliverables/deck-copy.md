@@ -97,10 +97,10 @@ One conversation. From fuzzy to found.
 
 **Moments in the conversation:**
 1. "Tell me about your business"
-2. AI maps what a business like yours needs
-3. "What do you already have?"
-4. "Based on what's missing..." — 3 freelancers, with reasons
-5. Seller receives a brief ready to work with
+2. AI maps what a business like yours needs — you check off what's still on your list
+3. Preview of top matches — then 3 questions to narrow to the right one
+4. One clear recommendation — with a drafted first message, ready to send
+5. Seller receives a structured brief, ready to quote
 
 ---
 
@@ -120,6 +120,19 @@ The problem is "no guide." The solution is the guide — up to the moment they'v
 - If the first recommendation feels wrong, trust breaks fast.
 - The AI has to be right enough on the first try.
 
+**How we'd know it worked:**
+
+| Metric | Signal |
+|---|---|
+| Brief send rate | Did they go from conversation → first message to a seller? (target: >35%) |
+| Seller reply rate (48h) | Is Lexi sending quality leads? (target: >70%) |
+| Session time | Is it too long? (guardrail: ≤4 min) |
+
+North Star: **% of first-time buyers who send a brief in the same session they started a conversation.**
+
+**Entry point (assumed):**
+Spark lives alongside Fiverr's existing search — accessible to new users from the homepage. Existing buyers can still search directly. This isn't a replacement; it's a guided lane for people who don't know what to search for.
+
 **Assumption:**
 I assumed a registered user. Ideally, registration would happen in Gen UI too — same conversational flow, no form break. We're not there yet. For this demo, I dropped it.
 
@@ -131,7 +144,7 @@ I assumed a registered user. Ideally, registration would happen in Gen UI too �
 Where AI helps. Where it doesn't. What if it's wrong.
 
 **AI helps when:**
-The user knows their goal but not the solution. AI translates "I want it to look professional" into the right service category, maps what this business needs, and explains why each recommendation fits.
+The user knows their goal but not the solution. AI translates "I want it to look professional" into the right service category, maps what this business needs, and explains why each recommendation fits. Matching weights: service category, niche experience (food & beverage), project scale, and seller response history.
 
 **AI steps back when:**
 The decision is the user's. AI presents 3 options with reasons — the user chooses. After the match, it's human to human. AI doesn't negotiate, doesn't price, doesn't deliver.
@@ -143,4 +156,20 @@ Every moment has an exit. "This doesn't feel right" takes the conversation back.
 
 ## Slide 8 — How I Used AI
 
-*TBD*
+**Headline:**
+I built this with AI. Here's where it helped, and where it didn't get it.
+
+**Tools:**
+Claude Code (research, copy, prototype build), Figma Make (design)
+
+**What AI did well:**
+Research synthesis, writing copy, building the prototype fast.
+
+**Where AI kept pulling back:**
+At every stage of building, AI reverted to the same thing — a bot. Structured messages, numbered steps, formal tone. The feel of a real conversation had to be re-introduced at each step.
+
+**Where AI didn't grasp the concept:**
+Gen UI didn't come naturally. AI kept returning text where I wanted interface — a list instead of a carousel, a question instead of a grid. I had to be specific each time: not "add a chip," but "here, instead of a sentence, the user sees this."
+
+**What I didn't hand to AI:**
+The emotional logic — what Shira needs to feel at each moment. That I held myself. AI can execute a step. It can't decide whether this is the right moment to slow down, or to let her breathe before showing the results.
