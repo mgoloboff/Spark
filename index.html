@@ -1,2 +1,9 @@
 <!doctype html>
-<meta http-equiv="refresh" content="0; url=prototype/screen-2-conversation.html">
+<script>
+  const hash = location.hash;
+  if (hash === '#seller') {
+    location.replace('prototype/screen-6-seller.html');
+  } else {
+    location.replace('prototype/screen-2-conversation.html');
+  }
+</script>
