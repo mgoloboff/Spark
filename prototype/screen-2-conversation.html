@@ -1600,7 +1600,6 @@
   }
 
   function addUpsellChips(nextScopeItem) {
-    var upsellDone = false;
     var grp = document.createElement('div');
     grp.className = 'chip-group';
     grp.style.marginTop = '-4px';
@@ -1608,28 +1607,8 @@
       var chip = document.createElement('div');
       chip.className = 'chip';
       chip.textContent = label;
-      chip.setAttribute('role', 'button');
-      chip.setAttribute('tabindex', '0');
-      chip.addEventListener('click', function() {
-        if (upsellDone) return;
-        upsellDone = true;
-        grp.style.opacity = '0';
-        setTimeout(function() {
-          grp.remove();
-          addUser(label);
-          if (label === 'Yes, find someone') {
-            if (nextScopeItem) {
-              var nextObj = SCOPE_ITEMS.find(function(x) { return x.label === nextScopeItem; });
-              var itemName = nextObj ? nextObj.icon + ' ' + nextScopeItem : nextScopeItem;
-              playAI(['On it -', 'I\'ll find you someone who specializes in ' + itemName + ' for food businesses.']);
-            } else {
-              playAI(['On it -', 'I\'ll look for someone who specializes in social media kits for food brands.']);
-            }
-          } else {
-            playAI(['Got it.', 'You\'re all set - good luck with the bakery! 🥐']);
-          }
-        }, 200);
-      });
+      chip.style.pointerEvents = 'none';
+      chip.style.cursor = 'default';
       grp.appendChild(chip);
     });
     thread.appendChild(grp);
