@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spark — Seller · New Request</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Poppins:wght@500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-top: #ffffff;
@@ -28,20 +31,20 @@
 
     --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
     --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-name: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: var(--font-ui);
-    background: #e7eaeb;
-    min-height: 100vh;
+    font-family: var(--font-body);
+    background: #ebf0ea;
+    height: 100vh;
+    overflow: hidden;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-    padding: 36px 16px;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -77,6 +80,11 @@
     border-radius: 0 2px 2px 0;
   }
 
+  @keyframes chatFadeIn {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
   .screen {
     position: relative;
     width: 100%;
@@ -88,6 +96,7 @@
       linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bottom) 100%);
     display: flex;
     flex-direction: column;
+    animation: chatFadeIn 0.25s ease both;
   }
 
   /* ---------- Status bar + Dynamic Island ---------- */
@@ -255,7 +264,7 @@
   .brief-who { display: flex; align-items: center; gap: 10px; }
   .brief-name { font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
   .brief-meta { font-size: 12.5px; color: var(--text-muted); }
-  .brief-badge { font-size: 11.5px; font-weight: 600; color: var(--primary); background: var(--primary-light); border-radius: 999px; padding: 3px 10px; }
+  .brief-badge { font-size: 11px; font-weight: 600; color: var(--primary); border: 1px solid rgba(26,107,40,0.35); border-radius: 7px; padding: 1px 7px; line-height: 1.3; }
   .brow { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; border-bottom: 1px solid rgba(38,48,43,0.08); }
   .brow:last-of-type { border-bottom: none; }
   .bl { color: var(--text-muted); }
@@ -294,6 +303,7 @@
   .act {
     flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
     padding: 13px 8px; border-radius: 16px; font-size: 14px; font-weight: 600; white-space: nowrap;
+    font-family: var(--font-body);
     background: var(--card-fill); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--text-primary);
   }
@@ -357,7 +367,7 @@
     box-shadow: 0 3px 10px -4px rgba(23,51,40,0.3);
   }
   .buyer-hero-info { flex: 1; min-width: 0; }
-  .buyer-hero-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
+  .buyer-hero-name { font-family: var(--font-name); font-size: 17px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
   .buyer-hero-meta { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
   .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .brief-cell {
@@ -369,8 +379,8 @@
   .brief-cell-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
   .brief-cell-value { font-size: 13.5px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
   .section-label {
-    font-size: 12px; font-weight: 600; color: var(--text-muted);
-    letter-spacing: 0.6px; text-transform: uppercase; padding: 0 2px;
+    font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+    letter-spacing: 0.03em; text-transform: uppercase; padding: 0 2px;
   }
   .message-block {
     background: var(--card-fill-strong); border: 1px solid var(--card-border);
@@ -379,13 +389,13 @@
     border-radius: var(--radius-card); padding: 15px 16px;
     font-size: 14px; line-height: 1.65; color: var(--text-primary); white-space: pre-line;
   }
-  .lexi-note {
+  .spark-note {
     display: flex; align-items: flex-start; gap: 10px;
     background: rgba(26,107,40,0.07); border: 1px solid rgba(26,107,40,0.18);
     border-radius: 13px; padding: 11px 13px;
     font-size: 13px; line-height: 1.5; color: var(--text-secondary);
   }
-  .lexi-dot {
+  .spark-dot {
     width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
     background: linear-gradient(145deg, var(--primary), var(--primary-deep));
     display: flex; align-items: center; justify-content: center;
@@ -414,7 +424,7 @@
           </div>
           <div>
             <div class="appbar-title">New Request</div>
-            <div class="appbar-sub">matched by Lexi · just now</div>
+            <div class="appbar-sub">matched by Spark · just now</div>
           </div>
         </div>
         <div class="icon-btn">
@@ -424,11 +434,11 @@
 
       <div class="body" style="gap:12px">
 
-        <div class="lexi-note">
-          <div class="lexi-dot">
+        <div class="spark-note">
+          <div class="spark-dot">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.3L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.7L12 2z" fill="#fff"/></svg>
           </div>
-          Lexi matched Sarah with you based on your brand work for local food businesses.
+          Spark matched Sarah with you based on your brand work for local food businesses.
         </div>
 
         <div class="buyer-hero">
@@ -493,7 +503,7 @@ I'm ready to get started. What's included in your starting package, and what doe
             <span class="act act-muted" style="flex:0.65; justify-content:center;">Pass</span>
           </div>
         </div>
-        <div class="disclaimer">Lexi built this brief from Sarah's conversation. You're in full control of what happens next.</div>
+        <div class="disclaimer">Spark built this brief from Sarah's conversation. You're in full control of what happens next.</div>
       </div>
       <div class="home-indicator"><div class="home-bar"></div></div>
     </div>
