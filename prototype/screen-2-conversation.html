@@ -49,13 +49,12 @@
   body {
     font-family: var(--font-ui);
     background: #e7eaeb;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding: 32px 16px;
     -webkit-font-smoothing: antialiased;
-    overflow-y: auto;
   }
 
   /* ---------- Device frame ---------- */
@@ -260,7 +259,8 @@
     border-color: var(--primary);
     background: var(--primary-light);
   }
-  .scope-chip-icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
+  .scope-chip-icon { width: 18px; height: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--primary); }
+  .scope-chip-icon svg { width: 16px; height: 16px; }
   .scope-chip-label { font-size: 13px; font-weight: 600; color: var(--mc-text); line-height: 1.25; flex: 1; }
   .scope-cta {
     width: 100%;
@@ -1615,6 +1615,21 @@
   }
 
 
+})();
+
+(function() {
+  function scalePhone() {
+    var phone = document.querySelector('.phone');
+    if (!phone) return;
+    var pad = 24;
+    var scaleX = (window.innerWidth - pad * 2) / 390;
+    var scaleY = (window.innerHeight - pad * 2) / 844;
+    var scale = Math.min(scaleX, scaleY, 1);
+    phone.style.transform = 'scale(' + scale + ')';
+    phone.style.transformOrigin = 'center center';
+  }
+  scalePhone();
+  window.addEventListener('resize', scalePhone);
 })();
 </script>
 </body>
