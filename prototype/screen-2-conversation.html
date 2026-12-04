@@ -262,25 +262,6 @@
   }
   .scope-chip-icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
   .scope-chip-label { font-size: 13px; font-weight: 600; color: var(--mc-text); line-height: 1.25; flex: 1; }
-  .scope-chip-check {
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    border: 1.5px solid #c3c6d4;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    color: transparent;
-    background: transparent;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  .scope-chip-selected .scope-chip-check {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-  }
   .scope-cta {
     width: 100%;
     margin-top: 10px;
@@ -616,9 +597,10 @@
   .hcard {
     flex: 0 0 220px;
     scroll-snap-align: start;
-    background: #fff;
+    background: rgba(255,255,255,0.92);
     border-radius: 16px;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.10), 0 0.5px 3px rgba(0,0,0,0.06);
+    border: 1px solid rgba(38,48,43,0.08);
+    box-shadow: var(--card-shadow);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -681,9 +663,10 @@
   /* ---------- Compose message ---------- */
   .compose-card {
     margin: 2px 0 6px;
-    background: #fff;
-    border: 1px solid var(--mc-ui-border);
-    border-radius: 12px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(38,48,43,0.08);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
     padding: 14px;
     font-family: var(--font-body);
     animation: genIn 0.3s ease both;
@@ -728,9 +711,10 @@
   /* ---------- Brief card (screen 4) ---------- */
   .brief-card {
     margin: 2px 0 6px;
-    background: #fff;
-    border: 1px solid var(--mc-ui-border);
-    border-radius: 12px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(38,48,43,0.08);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
     padding: 14px;
     font-family: var(--font-body);
     animation: genIn 0.3s ease both;
@@ -991,11 +975,12 @@
   function createScopeChips() {
     var wrapper = document.createElement('div');
     wrapper.style.marginLeft = '0';
+    wrapper.style.marginTop = '10px';
 
     var hint = document.createElement('div');
     hint.className = 'chip-hint';
     hint.style.marginBottom = '8px';
-    hint.textContent = 'Mark everything you still need';
+    hint.textContent = 'Mark everything you still need (select all that apply)';
     wrapper.appendChild(hint);
 
     var grid = document.createElement('div');
@@ -1010,8 +995,7 @@
       chip.className = 'scope-chip';
       chip.innerHTML =
         '<div class="scope-chip-icon">' + item.icon + '</div>' +
-        '<div class="scope-chip-label">' + item.label + '</div>' +
-        '<div class="scope-chip-check">✓</div>';
+        '<div class="scope-chip-label">' + item.label + '</div>';
       (function(it) {
         chip.addEventListener('click', function() { toggleScopeChip(chip, it, cta); });
       })(item);
@@ -1131,10 +1115,10 @@
       preset: 'Pastries & coffee'
     },
     {
-      key: 'startingPoint',
-      q: 'What are you starting with?',
-      options: ['Just the idea', 'I have a name', 'I have a logo sketch', 'I have some basics'],
-      preset: 'Just the idea'
+      key: 'budget',
+      q: "What's your starting budget?",
+      options: ['Under $500', '$500–$1,000', 'Over $1,000', 'Not sure yet'],
+      preset: 'Not sure yet'
     }
   ];
 
@@ -1143,6 +1127,12 @@
 
     var panel = document.createElement('div');
     panel.className = 'clarify-panel';
+    panel.style.marginTop = '10px';
+
+    var panelHeader = document.createElement('div');
+    panelHeader.style.cssText = 'padding: 12px 15px 4px; font-size: 12px; color: var(--text-secondary); font-weight: 500; letter-spacing: 0.01em; line-height: 1.4;';
+    panelHeader.textContent = "Here's what I'm guessing — correct anything that's off:";
+    panel.appendChild(panelHeader);
 
     CLARIFY_QUESTIONS.forEach(function(qDef) {
       var section = document.createElement('div');
@@ -1195,7 +1185,7 @@
     panel.style.opacity = '0';
     setTimeout(function() {
       panel.remove();
-      var msg = collectedData.audience + ' · ' + collectedData.specialty + ' · ' + collectedData.startingPoint;
+      var msg = collectedData.audience + ' · ' + collectedData.specialty + ' · ' + collectedData.budget;
       addUser(msg);
       playAI(
         ["Your answers changed my pick. This one fits your bakery much better:"],
@@ -1489,19 +1479,11 @@
       var audience = (collectedData.audience || 'Mixed crowd').toLowerCase();
       if (audience === 'mixed crowd') audience = 'a mixed crowd';
       var specialty = (collectedData.specialty || 'A bit of everything').toLowerCase().replace(' & ', ' and ');
-      var startMap = {
-        'Just the idea': 'Right now I only have the idea.',
-        'I have a name': 'I already have a name picked out.',
-        'I have a logo sketch': 'I already have a rough logo sketch.',
-        'I have some basics': 'I already have a few basics in place.'
-      };
-      var startLine = startMap[collectedData.startingPoint] || startMap['Just the idea'];
-
       var prefill =
         'Hi ' + firstName + ',\n\n' +
         'I\'m opening a bakery in about a month and I\'d love your help building its brand identity. ' +
         'My customers will mostly be ' + audience + ', and we\'ll be known for ' + specialty + ', ' +
-        'so I\'m after a look that feels right for them. ' + startLine + '\n\n' +
+        'so I\'m after a look that feels right for them.\n\n' +
         'I\'m ready to get started. What\'s included in your starting package, and what does the kickoff look like? I\'d love to get the first step done this week.';
 
       var card = document.createElement('div');
@@ -1576,12 +1558,6 @@
       'Custom cakes': 'Celebration & custom cakes',
       'A bit of everything': 'Full-range bakery'
     };
-    var startMap = {
-      'Just the idea': 'No existing assets',
-      'I have a name': 'Business name provided',
-      'I have a logo sketch': 'Rough logo concept',
-      'I have some basics': 'Partial assets provided'
-    };
     var card = document.createElement('div');
     card.className = 'brief-card';
     card.innerHTML =
@@ -1589,13 +1565,12 @@
       '<div class="brief-row"><span class="bl">Your goal</span><span class="bv">Opening a bakery next month</span></div>' +
       '<div class="brief-row"><span class="bl">Your customers</span><span class="bv">' + (collectedData.audience || 'Mixed crowd') + '</span></div>' +
       '<div class="brief-row"><span class="bl">Known for</span><span class="bv">' + (collectedData.specialty || 'A bit of everything') + '</span></div>' +
-      '<div class="brief-row"><span class="bl">Starting point</span><span class="bv">' + (collectedData.startingPoint || 'Just the idea') + '</span></div>' +
+      '<div class="brief-row"><span class="bl">Budget</span><span class="bv">' + (collectedData.budget || 'Not sure yet') + '</span></div>' +
       '<div class="brief-divider"></div>' +
       '<div class="brief-section-label">What I\'ll ask for</div>' +
       '<div class="brief-row"><span class="bl">Deliverable</span><span class="bv">Logo & brand identity system</span></div>' +
       '<div class="brief-row"><span class="bl">Target audience</span><span class="bv">' + (audienceMap[collectedData.audience] || 'Broad audience') + '</span></div>' +
-      '<div class="brief-row"><span class="bl">Brand focus</span><span class="bv">' + (specialtyMap[collectedData.specialty] || 'Full-range bakery') + '</span></div>' +
-      '<div class="brief-row last"><span class="bl">Starting point</span><span class="bv">' + (startMap[collectedData.startingPoint] || 'No existing assets') + '</span></div>' +
+      '<div class="brief-row last"><span class="bl">Brand focus</span><span class="bv">' + (specialtyMap[collectedData.specialty] || 'Full-range bakery') + '</span></div>' +
       '<div class="brief-actions">' +
         '<button class="btn-send">Looks right - find me someone</button>' +
       '</div>';
