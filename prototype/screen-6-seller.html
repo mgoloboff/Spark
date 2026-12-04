@@ -278,7 +278,7 @@
     border-radius: 16px 16px 16px 6px;
     white-space: pre-line;
   }
-  .hint-row { display: flex; align-items: center; gap: 7px; margin-left: 39px; font-size: 12.5px; color: var(--text-muted); }
+  .hint-row { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-muted); }
 
   /* Action chips */
   .chip-group { display: flex; flex-wrap: wrap; gap: 9px; margin-left: 39px; margin-top: 2px; }
@@ -400,6 +400,11 @@
     background: linear-gradient(145deg, var(--primary), var(--primary-deep));
     display: flex; align-items: center; justify-content: center;
   }
+  .spark-insight {
+    background: rgba(26,107,40,0.06); border: 1px solid rgba(26,107,40,0.15);
+    border-radius: 13px; padding: 14px 15px;
+    font-size: 14px; line-height: 1.65; color: var(--text-secondary);
+  }
 </style>
 </head>
 <body>
@@ -457,25 +462,25 @@
             <div class="brief-cell-value">Brand identity</div>
           </div>
           <div class="brief-cell">
-            <div class="brief-cell-label">Audience</div>
-            <div class="brief-cell-value">Neighborhood families</div>
+            <div class="brief-cell-label">Industry</div>
+            <div class="brief-cell-value">Bakery &amp; coffee</div>
           </div>
           <div class="brief-cell">
             <div class="brief-cell-label">Timeline</div>
             <div class="brief-cell-value">Within a month</div>
           </div>
           <div class="brief-cell">
-            <div class="brief-cell-label">Style</div>
-            <div class="brief-cell-value">Warm &amp; homey</div>
-          </div>
-          <div class="brief-cell">
             <div class="brief-cell-label">Budget</div>
             <div class="brief-cell-value">Open to discuss</div>
           </div>
-          <div class="brief-cell">
-            <div class="brief-cell-label">Industry</div>
-            <div class="brief-cell-value">Bakery &amp; coffee</div>
-          </div>
+        </div>
+
+        <div class="section-label" style="color:var(--primary);display:flex;align-items:center;gap:5px;">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.3L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.7L12 2z"/></svg>
+          Spark insight
+        </div>
+        <div class="spark-insight">
+          Sarah's customers are neighborhood families who discover places on foot and return by habit. They'll respond to warmth - think hand-drawn details, earthy or cream tones, and type that feels crafted rather than corporate. A brand that looks like it belongs in the neighborhood will carry more weight here than one that just looks polished.
         </div>
 
         <div class="section-label">Their message</div>
@@ -511,5 +516,21 @@ I'm ready to get started. What's included in your starting package, and what doe
   <div class="caption">Seller · Request — AI brief + buyer context</div>
 </div>
 
+<script>
+(function() {
+  function scalePhone() {
+    var phone = document.querySelector('.phone');
+    if (!phone) return;
+    var pad = 24;
+    var scaleX = (window.innerWidth - pad * 2) / 390;
+    var scaleY = (window.innerHeight - pad * 2) / 844;
+    var scale = Math.min(scaleX, scaleY, 1);
+    phone.style.transform = 'scale(' + scale + ')';
+    phone.style.transformOrigin = 'center center';
+  }
+  scalePhone();
+  window.addEventListener('resize', scalePhone);
+})();
+</script>
 </body>
 </html>
